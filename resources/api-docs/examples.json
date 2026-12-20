@@ -1,0 +1,4102 @@
+{
+    "DELETE admin/delete-route/{route}": {
+        "message": "Route deleted successfully.",
+        "deletedRoute": {
+            "_id": 48,
+            "route": 99,
+            "disabled": false,
+            "deleted": true,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "DELETE admin/delete-zone/{zone}": {
+        "message": "Zone deleted successfully."
+    },
+    "DELETE admin/queue/failed/{uuid}": {
+        "message": "Failed job deleted."
+    },
+    "DELETE admin/queue/jobs": {
+        "message": "2 job(s) deleted."
+    },
+    "DELETE admin/queue/jobs/{id}": {
+        "message": "Job deleted."
+    },
+    "DELETE auth/security/passkeys/{id}": {
+        "message": "Passkey removed."
+    },
+    "DELETE auth/security/two-factor": {
+        "message": "Two-factor authentication is off."
+    },
+    "DELETE records/*/{id}": {
+        "message": "Milk report deleted successfully."
+    },
+    "DELETE sub-admin/delete-milk-report/{milkReport}": {
+        "message": "Milk report deleted successfully ✅",
+        "data": {
+            "_id": 2,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "docDate": "2026-12-19",
+            "shift": "Evening",
+            "vlcUploaderCode": "290626",
+            "vlcName": "SANGEETA DEVI",
+            "milkWeightLtr": 19,
+            "fatPercentage": 4.2,
+            "snfPercentage": 8.1,
+            "edited": true,
+            "history": [
+                {
+                    "_id": 1,
+                    "docDate": "2026-12-19",
+                    "shift": "Evening",
+                    "vlcUploaderCode": "290626",
+                    "vlcName": "SANGEETA DEVI",
+                    "milkWeightLtr": 18.5,
+                    "fatPercentage": 4.2,
+                    "snfPercentage": 8.1,
+                    "editedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": true,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "DELETE sub-admin/delete-sales-report/{salesReport}": {
+        "message": "Sales report deleted successfully ✅",
+        "data": {
+            "_id": 2,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "itemCode": "GH-01",
+            "itemName": "Ghee 1L",
+            "vlcUploaderCode": "290626",
+            "quantity": 4,
+            "docDate": "2026-12-19",
+            "edited": true,
+            "history": [
+                {
+                    "_id": 1,
+                    "itemCode": "GH-01",
+                    "itemName": "Ghee 1L",
+                    "vlcUploaderCode": "290626",
+                    "quantity": 3,
+                    "docDate": "2026-12-19",
+                    "editedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "DELETE sub-admin/milk-van-timetable/{routeNumber}": {
+        "message": "Timetable row deleted.",
+        "timetable": {
+            "_id": 1,
+            "subAdminId": 4,
+            "originalFileName": "upload.xlsx",
+            "sheetName": "Sheet1",
+            "columns": [
+                "Route Name",
+                "RT NO.",
+                "Vehicle No."
+            ],
+            "rows": [
+                {
+                    "_id": 1,
+                    "disabled": false,
+                    "deleted": false,
+                    "routeNumber": "6",
+                    "RT NO.": "6",
+                    "Route Name": "Lakhana",
+                    "Vehicle No.": "RJ11 GA 9999"
+                }
+            ],
+            "uploadedAt": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "GET /": {
+        "message": "DholpurFresh API"
+    },
+    "GET admin/fixed-inventory": {
+        "data": {
+            "_id": 1,
+            "subAdminId": 4,
+            "items": [
+                {
+                    "_id": 1,
+                    "itemName": "Chair",
+                    "issuedQuantity": 6,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 1,
+                            "action": "ISSUED",
+                            "quantity": 4,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        },
+                        {
+                            "_id": 3,
+                            "action": "UPDATED",
+                            "quantity": 6,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Admin updated issued quantity"
+                        }
+                    ]
+                },
+                {
+                    "_id": 2,
+                    "itemName": "Table",
+                    "issuedQuantity": 1,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 2,
+                            "action": "ISSUED",
+                            "quantity": 1,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        }
+                    ]
+                }
+            ],
+            "uploadedFileName": "upload.xlsx",
+            "uploadedRows": [
+                {
+                    "Qty": "4",
+                    "Item Name": "Chair"
+                },
+                {
+                    "Qty": "1",
+                    "Item Name": "Table"
+                }
+            ],
+            "catalog": [
+                "Chair",
+                "Table"
+            ],
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "GET admin/get-all-issued-assets-report": {
+        "message": "Issued assets reports fetched successfully.",
+        "data": [
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 1,
+                "subAdminId": {
+                    "name": "Rakesh Singh",
+                    "nickName": "Rakesh",
+                    "email": "rakesh@example.com",
+                    "phoneNo": "9876543210"
+                },
+                "ekoDps": 12,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 5,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "history": [
+                    {
+                        "_id": 1,
+                        "ekoDps": "10",
+                        "bondKanha": "0",
+                        "ekoBond": "0",
+                        "ewsPlatform": "0",
+                        "ewsDisplay": "0",
+                        "battery": "5",
+                        "solarPanel": "0",
+                        "controller": "0",
+                        "aluCan": "0",
+                        "aluLid": "0",
+                        "ssCan": "0",
+                        "ssLid": "0",
+                        "pvcCan": "0",
+                        "pvcLid": "0",
+                        "charger12V": "0",
+                        "keyboard": "0",
+                        "ssPlunger": "0",
+                        "stirrer": "0",
+                        "thermalPrinter": "0",
+                        "changedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "totalPages": 1,
+        "currentPage": 1,
+        "totalReports": 1
+    },
+    "GET admin/get-all-routes": {
+        "message": "All routes fetched successfully.",
+        "routes": [
+            {
+                "_id": 46,
+                "route": 6,
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 47,
+                "route": 7,
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET admin/get-all-sub-admins": {
+        "message": "Sub Admins fetched successfully.",
+        "subadmins": [
+            {
+                "_id": 4,
+                "id": 4,
+                "uniqueId": "SB2612201631429MW6WSGYWDXLVMYZC2",
+                "name": "Rakesh Singh",
+                "nickName": "Rakesh",
+                "email": "rakesh@example.com",
+                "phoneNo": "9876543210",
+                "role": "SubAdmin",
+                "vendorId": null,
+                "supervisorId": null,
+                "zone": "North",
+                "route": null,
+                "address": {
+                    "addressLine": "Station Road",
+                    "city": "Dholpur",
+                    "state": "Rajasthan",
+                    "pincode": "328001"
+                },
+                "onboardedBy": null,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "zones": [
+                    {
+                        "_id": 1,
+                        "name": "North"
+                    }
+                ]
+            }
+        ]
+    },
+    "GET admin/get-all-supervisors": {
+        "message": "Supervisor fetched successfully.",
+        "vendors": [
+            {
+                "_id": 6,
+                "id": 6,
+                "uniqueId": "SPVMYZC2261220163142GKCXDZRADZT3",
+                "name": "Suresh Kumar",
+                "nickName": null,
+                "email": "suresh@example.com",
+                "phoneNo": "9876543210",
+                "role": "Supervisor",
+                "vendorId": null,
+                "supervisorId": "100001",
+                "zone": null,
+                "route": null,
+                "address": {
+                    "addressLine": "Station Road",
+                    "city": "Dholpur",
+                    "state": "Rajasthan",
+                    "pincode": "328001"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "supervisorRoutes": [
+                    6,
+                    7
+                ],
+                "subAdmin": {
+                    "_id": 4,
+                    "name": "Rakesh Singh",
+                    "email": "rakesh@example.com",
+                    "zone": "North"
+                },
+                "vendorCount": 2
+            },
+            {
+                "_id": 8,
+                "id": 8,
+                "uniqueId": "SPVMYZC2261220163142AXVXNPUG95NV",
+                "name": "Dinesh",
+                "nickName": null,
+                "email": "dinesh@example.com",
+                "phoneNo": "9876543213",
+                "role": "Supervisor",
+                "vendorId": null,
+                "supervisorId": "100002",
+                "zone": null,
+                "route": null,
+                "address": {
+                    "addressLine": "Main Road",
+                    "city": "Bari",
+                    "state": "Rajasthan",
+                    "pincode": "328021"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "supervisorRoutes": [
+                    6,
+                    7
+                ],
+                "subAdmin": {
+                    "_id": 4,
+                    "name": "Rakesh Singh",
+                    "email": "rakesh@example.com",
+                    "zone": "North"
+                },
+                "vendorCount": 0
+            }
+        ]
+    },
+    "GET admin/get-all-vendors": {
+        "message": "Vendors fetched successfully.",
+        "vendors": [
+            {
+                "_id": 7,
+                "id": 7,
+                "uniqueId": "VNVMYZC2RADZT3261220163142T9HFJW",
+                "name": "Sangeeta Devi",
+                "nickName": null,
+                "email": "sangeeta@example.com",
+                "phoneNo": "9876543210",
+                "role": "Vendor",
+                "vendorId": "290626",
+                "supervisorId": null,
+                "zone": null,
+                "route": 6,
+                "address": {
+                    "addressLine": "Station Road",
+                    "city": "Dholpur",
+                    "state": "Rajasthan",
+                    "pincode": "328001"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "assignedSupervisorId": 6,
+                "assignedSupervisor": {
+                    "_id": 6,
+                    "name": "Suresh Kumar",
+                    "supervisorId": "100001"
+                },
+                "subAdmin": {
+                    "_id": 4,
+                    "name": "Rakesh Singh",
+                    "email": "rakesh@example.com",
+                    "zone": "North"
+                },
+                "supervisors": [
+                    {
+                        "_id": 6,
+                        "name": "Suresh Kumar",
+                        "supervisorId": "100001"
+                    }
+                ]
+            },
+            {
+                "_id": 9,
+                "id": 9,
+                "uniqueId": "VNVMYZC2RADZT32612201631427HZ5E8",
+                "name": "Ram",
+                "nickName": null,
+                "email": "ram@example.com",
+                "phoneNo": "9876543214",
+                "role": "Vendor",
+                "vendorId": "290627",
+                "supervisorId": null,
+                "zone": null,
+                "route": 7,
+                "address": {
+                    "addressLine": "Main Road",
+                    "city": "Bari",
+                    "state": "Rajasthan",
+                    "pincode": "328021"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "assignedSupervisorId": 6,
+                "assignedSupervisor": {
+                    "_id": 6,
+                    "name": "Suresh Kumar",
+                    "supervisorId": "100001"
+                },
+                "subAdmin": {
+                    "_id": 4,
+                    "name": "Rakesh Singh",
+                    "email": "rakesh@example.com",
+                    "zone": "North"
+                },
+                "supervisors": [
+                    {
+                        "_id": 6,
+                        "name": "Suresh Kumar",
+                        "supervisorId": "100001"
+                    }
+                ]
+            }
+        ]
+    },
+    "GET admin/get-all-zones": {
+        "message": "Zones fetched successfully.",
+        "zones": [
+            {
+                "_id": 1,
+                "name": "1",
+                "subAdminCount": 0,
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET admin/get-dashboard-details": {
+        "success": true,
+        "message": "Dashboard details fetched successfully.",
+        "users": {
+            "subAdmin": {
+                "total": 2,
+                "active": 2,
+                "inactive": 0
+            },
+            "supervisor": {
+                "total": 2,
+                "active": 2,
+                "inactive": 0
+            },
+            "vendor": {
+                "total": 2,
+                "active": 2,
+                "inactive": 0
+            }
+        },
+        "allRoutesCount": 2
+    },
+    "GET admin/get-issued-assets-report": {
+        "message": "Issued assets report fetched successfully.",
+        "data": {
+            "_id": 1,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 1,
+            "subAdminId": 4,
+            "ekoDps": 12,
+            "bondKanha": 0,
+            "ekoBond": 0,
+            "ewsPlatform": 0,
+            "ewsDisplay": 0,
+            "battery": 5,
+            "solarPanel": 0,
+            "controller": 0,
+            "aluCan": 0,
+            "aluLid": 0,
+            "ssCan": 0,
+            "ssLid": 0,
+            "pvcCan": 0,
+            "pvcLid": 0,
+            "charger12V": 0,
+            "keyboard": 0,
+            "ssPlunger": 0,
+            "stirrer": 0,
+            "thermalPrinter": 0,
+            "history": [
+                {
+                    "_id": 1,
+                    "ekoDps": "10",
+                    "bondKanha": "0",
+                    "ekoBond": "0",
+                    "ewsPlatform": "0",
+                    "ewsDisplay": "0",
+                    "battery": "5",
+                    "solarPanel": "0",
+                    "controller": "0",
+                    "aluCan": "0",
+                    "aluLid": "0",
+                    "ssCan": "0",
+                    "ssLid": "0",
+                    "pvcCan": "0",
+                    "pvcLid": "0",
+                    "charger12V": "0",
+                    "keyboard": "0",
+                    "ssPlunger": "0",
+                    "stirrer": "0",
+                    "thermalPrinter": "0",
+                    "changedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        },
+        "usedAssetsOfSubAdmin": null
+    },
+    "GET admin/get-maintenance-status": {
+        "isMaintenanceMode": true
+    },
+    "GET admin/get-profile-details": {
+        "message": "SuperAdmin profile fetched successfully.",
+        "profile": {
+            "_id": 1,
+            "id": 1,
+            "uniqueId": "SA2612201627426BAMA5QDQFMGL2RSPL",
+            "name": "Asha Sharma",
+            "nickName": null,
+            "email": "asha@example.com",
+            "phoneNo": "9916231953",
+            "role": "SuperAdmin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "5088 Roberto Plain Apt. 097",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T10:57:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "supervisorRoutes": []
+        }
+    },
+    "GET admin/history": {
+        "total": 178,
+        "page": 1,
+        "limit": 50,
+        "events": [
+            {
+                "_id": 178,
+                "actorId": 1,
+                "actorRole": "SuperAdmin",
+                "actionType": "ACCESS",
+                "targetType": "Route",
+                "targetId": null,
+                "details": {
+                    "path": "/api/sub-admin/bulk-delete-milk-reports",
+                    "method": "POST",
+                    "status": 200
+                },
+                "before": null,
+                "after": null,
+                "message": "SuperAdmin accessed POST /api/sub-admin/bulk-delete-milk-reports",
+                "subAdminId": 4,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 177,
+                "actorId": 1,
+                "actorRole": "SuperAdmin",
+                "actionType": "ACCESS",
+                "targetType": "Route",
+                "targetId": null,
+                "details": {
+                    "path": "/api/sub-admin/delete-sales-report/2",
+                    "method": "DELETE",
+                    "status": 200
+                },
+                "before": null,
+                "after": null,
+                "message": "SuperAdmin accessed DELETE /api/sub-admin/delete-sales-report/2",
+                "subAdminId": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET admin/queue": {
+        "connection": "sync",
+        "counts": {
+            "running": 0,
+            "waiting": 1,
+            "scheduled": 0,
+            "failed": 3
+        },
+        "worker": {
+            "running": false,
+            "lastSeen": null
+        },
+        "scheduler": {
+            "running": false,
+            "lastSeen": null
+        },
+        "jobs": [
+            {
+                "_id": 1,
+                "name": "Otp Code Notification",
+                "queue": "default",
+                "status": "Waiting",
+                "attempts": 0,
+                "createdAt": "2026-12-20T10:57:42.000000Z",
+                "availableAt": "2026-12-20T10:57:42.000000Z",
+                "startedAt": null
+            }
+        ],
+        "failed": [
+            {
+                "_id": "d3ebc9d0-1c00-4516-bb41-3e58abbabecf",
+                "name": "Otp Code Notification",
+                "queue": "default",
+                "error": "SMTP server did not answer",
+                "failedAt": "2026-12-20T10:57:42.000000Z"
+            },
+            {
+                "_id": "dcbfce5f-e960-4a26-bfe0-62392e29eb67",
+                "name": "Otp Code Notification",
+                "queue": "default",
+                "error": "SMTP server did not answer",
+                "failedAt": "2026-12-20T10:57:42.000000Z"
+            }
+        ],
+        "tasks": [
+            {
+                "_id": "ab93f46bf61e33ad46ce2b061b213663",
+                "name": "Disable vendors without recent milk",
+                "command": "vendors:disable-inactive",
+                "expression": "0 1 * * *",
+                "nextRun": "2026-12-20T19:30:00.000000Z",
+                "lastRun": null,
+                "lastOk": null
+            },
+            {
+                "_id": "ac31f80276abc31cad537a518f5a29da",
+                "name": "Delete old system logs",
+                "command": "logs:prune",
+                "expression": "30 0 * * *",
+                "nextRun": "2026-12-20T19:00:00.000000Z",
+                "lastRun": null,
+                "lastOk": null
+            }
+        ],
+        "recent": []
+    },
+    "GET admin/team-onboarding-options": {
+        "message": "Onboarding options fetched successfully.",
+        "subAdmins": [
+            {
+                "_id": 5,
+                "name": "Mohan Lal",
+                "email": "mohan@example.com",
+                "zone": "North"
+            },
+            {
+                "_id": 4,
+                "name": "Rakesh Singh",
+                "email": "rakesh@example.com",
+                "zone": "North"
+            }
+        ],
+        "supervisors": [
+            {
+                "_id": 6,
+                "name": "Suresh Kumar",
+                "supervisorId": "100001",
+                "onboardedBy": 4,
+                "supervisorRoutes": [
+                    6,
+                    7
+                ]
+            }
+        ],
+        "routes": [
+            {
+                "_id": 46,
+                "route": 6,
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 47,
+                "route": 7,
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET auth/login-options": {
+        "methods": {
+            "password": true,
+            "otp": true,
+            "passkey": true
+        },
+        "defaultMethod": "password",
+        "twoFactor": true
+    },
+    "GET auth/security": {
+        "hasPassword": true,
+        "twoFactor": {
+            "enabled": true,
+            "pending": false,
+            "confirmedAt": "2026-12-20T11:01:42.000Z",
+            "recoveryCodesLeft": 8
+        },
+        "passkeys": [],
+        "settings": {
+            "methods": {
+                "password": true,
+                "otp": true,
+                "passkey": true
+            },
+            "defaultMethod": "password",
+            "twoFactor": true
+        }
+    },
+    "GET sub-admin/fixed-inventory": {
+        "data": {
+            "_id": 1,
+            "subAdminId": 4,
+            "items": [
+                {
+                    "_id": 1,
+                    "itemName": "Chair",
+                    "issuedQuantity": 6,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 1,
+                            "action": "ISSUED",
+                            "quantity": 4,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        },
+                        {
+                            "_id": 3,
+                            "action": "UPDATED",
+                            "quantity": 6,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Admin updated issued quantity"
+                        }
+                    ]
+                },
+                {
+                    "_id": 2,
+                    "itemName": "Table",
+                    "issuedQuantity": 1,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 2,
+                            "action": "ISSUED",
+                            "quantity": 1,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        }
+                    ]
+                }
+            ],
+            "uploadedFileName": "upload.xlsx",
+            "uploadedRows": [
+                {
+                    "Qty": "4",
+                    "Item Name": "Chair"
+                },
+                {
+                    "Qty": "1",
+                    "Item Name": "Table"
+                }
+            ],
+            "catalog": [
+                "Chair",
+                "Table"
+            ],
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "GET sub-admin/get-all-routes": {
+        "message": "Routes fetched successfully.",
+        "routes": [
+            {
+                "_id": 46,
+                "route": 6,
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 47,
+                "route": 7,
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET sub-admin/get-all-supervisors": {
+        "message": "Supervisor fetched successfully.",
+        "supervisors": [
+            {
+                "_id": 6,
+                "id": 6,
+                "uniqueId": "SPVMYZC2261220163142GKCXDZRADZT3",
+                "name": "Suresh Kumar",
+                "nickName": null,
+                "email": "suresh@example.com",
+                "phoneNo": "9876543210",
+                "role": "Supervisor",
+                "vendorId": null,
+                "supervisorId": "100001",
+                "zone": null,
+                "route": null,
+                "address": {
+                    "addressLine": "Station Road",
+                    "city": "Dholpur",
+                    "state": "Rajasthan",
+                    "pincode": "328001"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "supervisorRoutes": [
+                    6,
+                    7
+                ]
+            },
+            {
+                "_id": 8,
+                "id": 8,
+                "uniqueId": "SPVMYZC2261220163142AXVXNPUG95NV",
+                "name": "Dinesh",
+                "nickName": null,
+                "email": "dinesh@example.com",
+                "phoneNo": "9876543213",
+                "role": "Supervisor",
+                "vendorId": null,
+                "supervisorId": "100002",
+                "zone": null,
+                "route": null,
+                "address": {
+                    "addressLine": "Main Road",
+                    "city": "Bari",
+                    "state": "Rajasthan",
+                    "pincode": "328021"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "supervisorRoutes": [
+                    6,
+                    7
+                ]
+            }
+        ]
+    },
+    "GET sub-admin/get-all-vendors": {
+        "message": "Vendors fetched successfully.",
+        "vendors": [
+            {
+                "_id": 7,
+                "id": 7,
+                "uniqueId": "VNVMYZC2RADZT3261220163142T9HFJW",
+                "name": "Sangeeta Devi",
+                "nickName": null,
+                "email": "sangeeta@example.com",
+                "phoneNo": "9876543210",
+                "role": "Vendor",
+                "vendorId": "290626",
+                "supervisorId": null,
+                "zone": null,
+                "route": 6,
+                "address": {
+                    "addressLine": "Station Road",
+                    "city": "Dholpur",
+                    "state": "Rajasthan",
+                    "pincode": "328001"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "assignedSupervisorId": 6,
+                "assignedSupervisor": {
+                    "_id": 6,
+                    "name": "Suresh Kumar",
+                    "supervisorId": "100001"
+                }
+            },
+            {
+                "_id": 9,
+                "id": 9,
+                "uniqueId": "VNVMYZC2RADZT32612201631427HZ5E8",
+                "name": "Ram",
+                "nickName": null,
+                "email": "ram@example.com",
+                "phoneNo": "9876543214",
+                "role": "Vendor",
+                "vendorId": "290627",
+                "supervisorId": null,
+                "zone": null,
+                "route": 7,
+                "address": {
+                    "addressLine": "Main Road",
+                    "city": "Bari",
+                    "state": "Rajasthan",
+                    "pincode": "328021"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "assignedSupervisorId": 6,
+                "assignedSupervisor": {
+                    "_id": 6,
+                    "name": "Suresh Kumar",
+                    "supervisorId": "100001"
+                }
+            }
+        ]
+    },
+    "GET sub-admin/get-asset-by-vlc-code": {
+        "message": "Asset record(s) fetched successfully.",
+        "data": {
+            "_id": 1,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "vlcCode": "290626",
+            "rtNo": "6",
+            "vlcName": "SANGEETA DEVI",
+            "ekoDps": 2,
+            "bondKanha": 0,
+            "ekoBond": 0,
+            "ewsPlatform": 0,
+            "ewsDisplay": 0,
+            "battery": 1,
+            "solarPanel": 0,
+            "controller": 0,
+            "aluCan": 0,
+            "aluLid": 0,
+            "ssCan": 0,
+            "ssLid": 0,
+            "pvcCan": 0,
+            "pvcLid": 0,
+            "charger12V": 0,
+            "keyboard": 0,
+            "ssPlunger": 0,
+            "stirrer": 0,
+            "thermalPrinter": 0,
+            "remark": "",
+            "history": [
+                {
+                    "_id": 1,
+                    "vlcName": "SANGEETA DEVI",
+                    "ekoDps": "1",
+                    "bondKanha": "0",
+                    "ekoBond": "0",
+                    "ewsPlatform": "0",
+                    "ewsDisplay": "0",
+                    "battery": "1",
+                    "solarPanel": "0",
+                    "controller": "0",
+                    "aluCan": "0",
+                    "aluLid": "0",
+                    "ssCan": "0",
+                    "ssLid": "0",
+                    "pvcCan": "0",
+                    "pvcLid": "0",
+                    "charger12V": "0",
+                    "keyboard": "0",
+                    "ssPlunger": "0",
+                    "stirrer": "0",
+                    "thermalPrinter": "0",
+                    "remark": "",
+                    "changedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        },
+        "records": [
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290626",
+                "rtNo": "6",
+                "vlcName": "SANGEETA DEVI",
+                "ekoDps": 2,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [
+                    {
+                        "_id": 1,
+                        "vlcName": "SANGEETA DEVI",
+                        "ekoDps": "1",
+                        "bondKanha": "0",
+                        "ekoBond": "0",
+                        "ewsPlatform": "0",
+                        "ewsDisplay": "0",
+                        "battery": "1",
+                        "solarPanel": "0",
+                        "controller": "0",
+                        "aluCan": "0",
+                        "aluLid": "0",
+                        "ssCan": "0",
+                        "ssLid": "0",
+                        "pvcCan": "0",
+                        "pvcLid": "0",
+                        "charger12V": "0",
+                        "keyboard": "0",
+                        "ssPlunger": "0",
+                        "stirrer": "0",
+                        "thermalPrinter": "0",
+                        "remark": "",
+                        "changedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET sub-admin/get-assets-report": {
+        "message": "Assets reports fetched successfully ✅",
+        "data": [
+            {
+                "_id": 2,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290627",
+                "rtNo": "7",
+                "vlcName": "RAM",
+                "ekoDps": 1,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290626",
+                "rtNo": "6",
+                "vlcName": "SANGEETA DEVI",
+                "ekoDps": 2,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [
+                    {
+                        "_id": 1,
+                        "vlcName": "SANGEETA DEVI",
+                        "ekoDps": "1",
+                        "bondKanha": "0",
+                        "ekoBond": "0",
+                        "ewsPlatform": "0",
+                        "ewsDisplay": "0",
+                        "battery": "1",
+                        "solarPanel": "0",
+                        "controller": "0",
+                        "aluCan": "0",
+                        "aluLid": "0",
+                        "ssCan": "0",
+                        "ssLid": "0",
+                        "pvcCan": "0",
+                        "pvcLid": "0",
+                        "charger12V": "0",
+                        "keyboard": "0",
+                        "ssPlunger": "0",
+                        "stirrer": "0",
+                        "thermalPrinter": "0",
+                        "remark": "",
+                        "changedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "currentPage": 1,
+        "totalPages": 1,
+        "totalReports": 2
+    },
+    "GET sub-admin/get-assigned-routes": {
+        "message": "Assigned routes fetched successfully.",
+        "routes": [
+            {
+                "_id": "6",
+                "route": 6
+            },
+            {
+                "_id": "7",
+                "route": 7
+            }
+        ]
+    },
+    "GET sub-admin/get-dashboard-details": {
+        "message": "Dashboard details fetched successfully.",
+        "allSupervisorCount": 3,
+        "activeSupervisorCount": 3,
+        "inactiveSupervisorCount": 0,
+        "activeVendorsCount": 1,
+        "inactiveVendorsCount": 2,
+        "allVendorsCount": 3,
+        "allRoutesCount": 2,
+        "milkWeightSum": 39.2,
+        "totalmilkWeightSum": 39.2,
+        "milkWeightSumTodayMorning": 0,
+        "milkWeightSumTodayEvening": 0,
+        "milkWeightSumToday": 0
+    },
+    "GET sub-admin/get-issued-assets-report": {
+        "message": "Issued assets report fetched successfully.",
+        "data": {
+            "_id": 1,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 1,
+            "subAdminId": 4,
+            "ekoDps": 12,
+            "bondKanha": 0,
+            "ekoBond": 0,
+            "ewsPlatform": 0,
+            "ewsDisplay": 0,
+            "battery": 5,
+            "solarPanel": 0,
+            "controller": 0,
+            "aluCan": 0,
+            "aluLid": 0,
+            "ssCan": 0,
+            "ssLid": 0,
+            "pvcCan": 0,
+            "pvcLid": 0,
+            "charger12V": 0,
+            "keyboard": 0,
+            "ssPlunger": 0,
+            "stirrer": 0,
+            "thermalPrinter": 0,
+            "history": [
+                {
+                    "_id": 1,
+                    "ekoDps": "10",
+                    "bondKanha": "0",
+                    "ekoBond": "0",
+                    "ewsPlatform": "0",
+                    "ewsDisplay": "0",
+                    "battery": "5",
+                    "solarPanel": "0",
+                    "controller": "0",
+                    "aluCan": "0",
+                    "aluLid": "0",
+                    "ssCan": "0",
+                    "ssLid": "0",
+                    "pvcCan": "0",
+                    "pvcLid": "0",
+                    "charger12V": "0",
+                    "keyboard": "0",
+                    "ssPlunger": "0",
+                    "stirrer": "0",
+                    "thermalPrinter": "0",
+                    "changedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        },
+        "usedAssets": {
+            "_id": 1,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "subAdminId": 4,
+            "ekoDps": 3,
+            "bondKanha": 0,
+            "ekoBond": 0,
+            "ewsPlatform": 0,
+            "ewsDisplay": 0,
+            "battery": 2,
+            "solarPanel": 0,
+            "controller": 0,
+            "aluCan": 0,
+            "aluLid": 0,
+            "ssCan": 0,
+            "ssLid": 0,
+            "pvcCan": 0,
+            "pvcLid": 0,
+            "charger12V": 0,
+            "keyboard": 0,
+            "ssPlunger": 0,
+            "stirrer": 0,
+            "thermalPrinter": 0,
+            "history": [
+                {
+                    "_id": 1,
+                    "ekoDps": "1",
+                    "bondKanha": "0",
+                    "ekoBond": "0",
+                    "ewsPlatform": "0",
+                    "ewsDisplay": "0",
+                    "battery": "1",
+                    "solarPanel": "0",
+                    "controller": "0",
+                    "aluCan": "0",
+                    "aluLid": "0",
+                    "ssCan": "0",
+                    "ssLid": "0",
+                    "pvcCan": "0",
+                    "pvcLid": "0",
+                    "charger12V": "0",
+                    "keyboard": "0",
+                    "ssPlunger": "0",
+                    "stirrer": "0",
+                    "thermalPrinter": "0",
+                    "changedOn": "2026-12-20T11:01:42.000Z"
+                },
+                {
+                    "_id": 2,
+                    "ekoDps": "2",
+                    "bondKanha": "0",
+                    "ekoBond": "0",
+                    "ewsPlatform": "0",
+                    "ewsDisplay": "0",
+                    "battery": "1",
+                    "solarPanel": "0",
+                    "controller": "0",
+                    "aluCan": "0",
+                    "aluLid": "0",
+                    "ssCan": "0",
+                    "ssLid": "0",
+                    "pvcCan": "0",
+                    "pvcLid": "0",
+                    "charger12V": "0",
+                    "keyboard": "0",
+                    "ssPlunger": "0",
+                    "stirrer": "0",
+                    "thermalPrinter": "0",
+                    "changedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "GET sub-admin/get-profile-details": {
+        "message": "SubAdmin profile fetched successfully.",
+        "profile": {
+            "_id": 4,
+            "id": 4,
+            "uniqueId": "SB2612201631429MW6WSGYWDXLVMYZC2",
+            "name": "Rakesh Singh",
+            "nickName": "Rakesh",
+            "email": "rakesh@example.com",
+            "phoneNo": "9876543210",
+            "role": "SubAdmin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": "North",
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "zones": [
+                {
+                    "_id": 1,
+                    "name": "North"
+                }
+            ],
+            "supervisorRoutes": []
+        }
+    },
+    "GET sub-admin/get-uploaded-assets-report": {
+        "message": "Assets reports fetched successfully ✅",
+        "data": [
+            {
+                "_id": 2,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290627",
+                "rtNo": "7",
+                "vlcName": "RAM",
+                "ekoDps": 1,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290626",
+                "rtNo": "6",
+                "vlcName": "SANGEETA DEVI",
+                "ekoDps": 2,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [
+                    {
+                        "_id": 1,
+                        "vlcName": "SANGEETA DEVI",
+                        "ekoDps": "1",
+                        "bondKanha": "0",
+                        "ekoBond": "0",
+                        "ewsPlatform": "0",
+                        "ewsDisplay": "0",
+                        "battery": "1",
+                        "solarPanel": "0",
+                        "controller": "0",
+                        "aluCan": "0",
+                        "aluLid": "0",
+                        "ssCan": "0",
+                        "ssLid": "0",
+                        "pvcCan": "0",
+                        "pvcLid": "0",
+                        "charger12V": "0",
+                        "keyboard": "0",
+                        "ssPlunger": "0",
+                        "stirrer": "0",
+                        "thermalPrinter": "0",
+                        "remark": "",
+                        "changedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "currentPage": 1,
+        "totalPages": 1,
+        "totalReports": 2
+    },
+    "GET sub-admin/get-uploaded-milk-report": {
+        "success": true,
+        "message": "Milk reports fetched successfully ✅",
+        "data": [
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "docDate": "2026-12-19",
+                "shift": "Morning",
+                "vlcUploaderCode": "290626",
+                "vlcName": "SANGEETA DEVI",
+                "milkWeightLtr": 20.2,
+                "fatPercentage": 4.5,
+                "snfPercentage": 8.4,
+                "edited": false,
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 2,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "docDate": "2026-12-19",
+                "shift": "Evening",
+                "vlcUploaderCode": "290626",
+                "vlcName": "SANGEETA DEVI",
+                "milkWeightLtr": 19,
+                "fatPercentage": 4.2,
+                "snfPercentage": 8.1,
+                "edited": true,
+                "history": [
+                    {
+                        "_id": 1,
+                        "docDate": "2026-12-19",
+                        "shift": "Evening",
+                        "vlcUploaderCode": "290626",
+                        "vlcName": "SANGEETA DEVI",
+                        "milkWeightLtr": 18.5,
+                        "fatPercentage": 4.2,
+                        "snfPercentage": 8.1,
+                        "editedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "summary": {
+            "totalMilkWeightLtr": 39.2,
+            "totalFatPercentage": 8.7,
+            "totalSnfPercentage": 16.5,
+            "totalRecords": 2
+        },
+        "pagination": {
+            "currentPage": 1,
+            "perPage": 10,
+            "totalReports": 2,
+            "totalPages": 1,
+            "hasNextPage": false,
+            "hasPrevPage": false
+        }
+    },
+    "GET sub-admin/get-uploaded-sales-report": {
+        "message": "Sales reports fetched successfully ✅",
+        "data": [
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "itemCode": "CF-50",
+                "itemName": "Cattle Feed 50kg",
+                "vlcUploaderCode": "290626",
+                "quantity": 2,
+                "docDate": "2026-12-19",
+                "edited": false,
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 2,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "itemCode": "GH-01",
+                "itemName": "Ghee 1L",
+                "vlcUploaderCode": "290626",
+                "quantity": 4,
+                "docDate": "2026-12-19",
+                "edited": true,
+                "history": [
+                    {
+                        "_id": 1,
+                        "itemCode": "GH-01",
+                        "itemName": "Ghee 1L",
+                        "vlcUploaderCode": "290626",
+                        "quantity": 3,
+                        "docDate": "2026-12-19",
+                        "editedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "currentPage": 1,
+        "totalPages": 1,
+        "totalReports": 2
+    },
+    "GET sub-admin/history": {
+        "total": 55,
+        "page": 1,
+        "limit": 50,
+        "events": [
+            {
+                "_id": 150,
+                "actorId": 4,
+                "actorRole": "SubAdmin",
+                "actionType": "ACCESS",
+                "targetType": "Route",
+                "targetId": null,
+                "details": {
+                    "path": "/api/sub-admin/auto-disable-inactive-vendors",
+                    "method": "POST",
+                    "status": 200
+                },
+                "before": null,
+                "after": null,
+                "message": "SubAdmin accessed POST /api/sub-admin/auto-disable-inactive-vendors",
+                "subAdminId": 4,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 149,
+                "actorId": 4,
+                "actorRole": "SubAdmin",
+                "actionType": "ACCESS",
+                "targetType": "Route",
+                "targetId": null,
+                "details": {
+                    "path": "/api/sub-admin/get-dashboard-details",
+                    "method": "GET",
+                    "status": 200
+                },
+                "before": null,
+                "after": null,
+                "message": "SubAdmin accessed GET /api/sub-admin/get-dashboard-details",
+                "subAdminId": 4,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET sub-admin/milk-van-timetable": {
+        "timetable": {
+            "_id": 1,
+            "subAdminId": 4,
+            "originalFileName": "upload.xlsx",
+            "sheetName": "Sheet1",
+            "columns": [
+                "Route Name",
+                "RT NO.",
+                "Vehicle No."
+            ],
+            "rows": [
+                {
+                    "_id": 1,
+                    "disabled": false,
+                    "deleted": false,
+                    "routeNumber": "6",
+                    "RT NO.": "6",
+                    "Route Name": "Lakhana",
+                    "Vehicle No.": "RJ11 GA 1234"
+                },
+                {
+                    "_id": 2,
+                    "disabled": false,
+                    "deleted": false,
+                    "routeNumber": "7",
+                    "RT NO.": "7",
+                    "Route Name": "Bari",
+                    "Vehicle No.": "RJ11 GA 5678"
+                }
+            ],
+            "uploadedAt": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "GET sub-admin/search-vendors": {
+        "message": "Vendors fetched successfully.",
+        "data": [
+            {
+                "_id": 7,
+                "vendorId": "290626",
+                "name": "Sangeeta Devi"
+            },
+            {
+                "_id": 9,
+                "vendorId": "290627",
+                "name": "Ram"
+            }
+        ]
+    },
+    "GET super-admin/admins": {
+        "message": "Admins fetched successfully.",
+        "admins": [
+            {
+                "_id": 1,
+                "id": 1,
+                "uniqueId": "SA2612201627426BAMA5QDQFMGL2RSPL",
+                "name": "Asha Sharma",
+                "nickName": null,
+                "email": "asha@example.com",
+                "phoneNo": "9916231953",
+                "role": "SuperAdmin",
+                "vendorId": null,
+                "supervisorId": null,
+                "zone": null,
+                "route": null,
+                "address": {
+                    "addressLine": "5088 Roberto Plain Apt. 097",
+                    "city": "Dholpur",
+                    "state": "Rajasthan",
+                    "pincode": "328001"
+                },
+                "onboardedBy": null,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": "2026-12-20T11:01:42.000Z",
+                "createdAt": "2026-12-20T10:57:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 2,
+                "id": 2,
+                "uniqueId": "AD261220163142KVRG8QULF76QKWV2H9",
+                "name": "Vikas Gupta",
+                "nickName": null,
+                "email": "vikas@example.com",
+                "phoneNo": "9876543210",
+                "role": "Admin",
+                "vendorId": null,
+                "supervisorId": null,
+                "zone": null,
+                "route": null,
+                "address": {
+                    "addressLine": "Station Road",
+                    "city": "Dholpur",
+                    "state": "Rajasthan",
+                    "pincode": "328001"
+                },
+                "onboardedBy": null,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET super-admin/login-settings": {
+        "settings": {
+            "methods": {
+                "password": true,
+                "otp": true,
+                "passkey": true
+            },
+            "defaultMethod": "password",
+            "twoFactor": true
+        }
+    },
+    "GET super-admin/logs": {
+        "dates": [
+            "2026-12-20"
+        ],
+        "date": "2026-12-20",
+        "files": [
+            {
+                "module": "admins",
+                "bytes": 2133,
+                "updatedAt": "2026-12-20T16:27:42+05:30"
+            },
+            {
+                "module": "assets",
+                "bytes": 1368,
+                "updatedAt": "2026-12-20T16:27:42+05:30"
+            }
+        ],
+        "keepDays": 10
+    },
+    "GET super-admin/logs/entries": {
+        "total": 13,
+        "entries": [
+            {
+                "id": "0-2906",
+                "time": "2026-12-20 16:27:42",
+                "level": "INFO",
+                "module": "milk-reports",
+                "message": "POST /api/sub-admin/bulk-delete-milk-reports 200 1ms",
+                "context": {
+                    "request_id": "cfru5shryj",
+                    "user": "SuperAdmin #1 Asha Sharma",
+                    "sub_admin": 4,
+                    "ip": "127.0.0.1",
+                    "action": "MilkReportController@bulkDestroy",
+                    "input": {
+                        "date": "2026-12-19",
+                        "shift": "Morning"
+                    }
+                },
+                "details": null
+            },
+            {
+                "id": "0-2706",
+                "time": "2026-12-20 16:27:42",
+                "level": "INFO",
+                "module": "milk-reports",
+                "message": "DELETE /api/sub-admin/delete-milk-report/2 200 3ms",
+                "context": {
+                    "request_id": "u8jme9vubp",
+                    "user": "SuperAdmin #1 Asha Sharma",
+                    "ip": "127.0.0.1",
+                    "action": "MilkReportController@destroy"
+                },
+                "details": null
+            }
+        ]
+    },
+    "GET super-admin/roles": {
+        "roles": [
+            {
+                "name": "SuperAdmin",
+                "permissions": [
+                    "admins.manage",
+                    "assets-reports.manage",
+                    "dashboard.admin",
+                    "dashboard.sub-admin",
+                    "dashboard.supervisor"
+                ]
+            },
+            {
+                "name": "Admin",
+                "permissions": [
+                    "assets-reports.manage",
+                    "dashboard.admin",
+                    "fixed-inventory.manage",
+                    "fixed-inventory.use",
+                    "history.view-all"
+                ]
+            }
+        ],
+        "permissions": [
+            {
+                "name": "profile.view",
+                "label": "View own profile"
+            },
+            {
+                "name": "password.manage",
+                "label": "Set or change own password (OTP verified)"
+            }
+        ],
+        "locked": {
+            "SuperAdmin": [
+                "admins.manage",
+                "permissions.manage",
+                "login-settings.manage"
+            ]
+        }
+    },
+    "GET supervisor/get-all-vendors": {
+        "message": "Vendors fetched successfully.",
+        "vendors": [
+            {
+                "_id": 13,
+                "id": 13,
+                "uniqueId": "VNVMYZC2RADZT3261220163142MPA2X5",
+                "name": "Ram",
+                "nickName": null,
+                "email": "one@example.com",
+                "phoneNo": "9876543214",
+                "role": "Vendor",
+                "vendorId": "290631",
+                "supervisorId": null,
+                "zone": null,
+                "route": 7,
+                "address": {
+                    "addressLine": "Main Road",
+                    "city": "Bari",
+                    "state": "Rajasthan",
+                    "pincode": "328021"
+                },
+                "onboardedBy": 4,
+                "disabled": true,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "assignedSupervisorId": 6,
+                "totalMilkQuantity": 0,
+                "avgSNF": 0,
+                "avgFAT": 0
+            },
+            {
+                "_id": 9,
+                "id": 9,
+                "uniqueId": "VNVMYZC2RADZT32612201631427HZ5E8",
+                "name": "Ram",
+                "nickName": null,
+                "email": "ram@example.com",
+                "phoneNo": "9876543214",
+                "role": "Vendor",
+                "vendorId": "290627",
+                "supervisorId": null,
+                "zone": null,
+                "route": 7,
+                "address": {
+                    "addressLine": "Main Road",
+                    "city": "Bari",
+                    "state": "Rajasthan",
+                    "pincode": "328021"
+                },
+                "onboardedBy": 4,
+                "disabled": true,
+                "deleted": false,
+                "lastLogin": null,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "assignedSupervisorId": 6,
+                "totalMilkQuantity": 0,
+                "avgSNF": 0,
+                "avgFAT": 0
+            }
+        ],
+        "pagination": {
+            "page": 1,
+            "limit": 10,
+            "total": 3,
+            "totalPages": 1
+        }
+    },
+    "GET supervisor/get-all-vendors-by-routes": {
+        "message": "Vendors fetched successfully.",
+        "vendors": [
+            {
+                "_id": 7,
+                "id": 7,
+                "uniqueId": "VNVMYZC2RADZT3261220163142T9HFJW",
+                "name": "Sangeeta Devi",
+                "nickName": null,
+                "email": "sangeeta@example.com",
+                "phoneNo": "9876543210",
+                "role": "Vendor",
+                "vendorId": "290626",
+                "supervisorId": null,
+                "zone": null,
+                "route": 6,
+                "address": {
+                    "addressLine": "Station Road",
+                    "city": "Dholpur",
+                    "state": "Rajasthan",
+                    "pincode": "328001"
+                },
+                "onboardedBy": 4,
+                "disabled": false,
+                "deleted": false,
+                "lastLogin": "2026-12-20T11:01:42.000Z",
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z",
+                "assignedSupervisorId": 6,
+                "totalMilkQuantity": 39.2,
+                "avgSNF": 8.25,
+                "avgFAT": 4.35
+            }
+        ],
+        "pagination": {
+            "page": 1,
+            "limit": 1,
+            "total": 1,
+            "totalPages": 1
+        }
+    },
+    "GET supervisor/get-dashboard-details": {
+        "message": "Dashboard details fetched successfully.",
+        "allVendorsCount": 3,
+        "milkWeightSum": 39.2,
+        "supervisorProfile": {
+            "_id": 6,
+            "id": 6,
+            "uniqueId": "SPVMYZC2261220163142GKCXDZRADZT3",
+            "name": "Suresh Kumar",
+            "nickName": null,
+            "email": "suresh@example.com",
+            "phoneNo": "9876543210",
+            "role": "Supervisor",
+            "vendorId": null,
+            "supervisorId": "100001",
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "supervisorRoutes": [
+                6,
+                7
+            ]
+        },
+        "supervisorRoutes": [
+            6,
+            7
+        ]
+    },
+    "GET supervisor/get-milk-reports": {
+        "message": "Milk reports fetched successfully.",
+        "milkWeightSum": 39.2,
+        "total": 2
+    },
+    "GET supervisor/get-profile-details": {
+        "message": "Supervisor profile fetched successfully.",
+        "profile": {
+            "_id": 6,
+            "id": 6,
+            "uniqueId": "SPVMYZC2261220163142GKCXDZRADZT3",
+            "name": "Suresh Kumar",
+            "nickName": null,
+            "email": "suresh@example.com",
+            "phoneNo": "9876543210",
+            "role": "Supervisor",
+            "vendorId": null,
+            "supervisorId": "100001",
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "supervisorRoutes": [
+                6,
+                7
+            ]
+        }
+    },
+    "GET supervisor/get-uploaded-assets-report": {
+        "message": "Assets reports fetched successfully ✅",
+        "data": [
+            {
+                "_id": 2,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290627",
+                "rtNo": "7",
+                "vlcName": "RAM",
+                "ekoDps": 1,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290626",
+                "rtNo": "6",
+                "vlcName": "SANGEETA DEVI",
+                "ekoDps": 2,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [
+                    {
+                        "_id": 1,
+                        "vlcName": "SANGEETA DEVI",
+                        "ekoDps": "1",
+                        "bondKanha": "0",
+                        "ekoBond": "0",
+                        "ewsPlatform": "0",
+                        "ewsDisplay": "0",
+                        "battery": "1",
+                        "solarPanel": "0",
+                        "controller": "0",
+                        "aluCan": "0",
+                        "aluLid": "0",
+                        "ssCan": "0",
+                        "ssLid": "0",
+                        "pvcCan": "0",
+                        "pvcLid": "0",
+                        "charger12V": "0",
+                        "keyboard": "0",
+                        "ssPlunger": "0",
+                        "stirrer": "0",
+                        "thermalPrinter": "0",
+                        "remark": "",
+                        "changedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "currentPage": 1,
+        "totalPages": 1,
+        "totalReports": 2
+    },
+    "GET supervisor/get-uploaded-milk-report": {
+        "message": "Milk reports fetched successfully ✅",
+        "data": [
+            {
+                "_id": 2,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "docDate": "2026-12-19",
+                "shift": "Evening",
+                "vlcUploaderCode": "290626",
+                "vlcName": "SANGEETA DEVI",
+                "milkWeightLtr": 19,
+                "fatPercentage": 4.2,
+                "snfPercentage": 8.1,
+                "edited": true,
+                "history": [
+                    {
+                        "_id": 1,
+                        "docDate": "2026-12-19",
+                        "shift": "Evening",
+                        "vlcUploaderCode": "290626",
+                        "vlcName": "SANGEETA DEVI",
+                        "milkWeightLtr": 18.5,
+                        "fatPercentage": 4.2,
+                        "snfPercentage": 8.1,
+                        "editedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "docDate": "2026-12-19",
+                "shift": "Morning",
+                "vlcUploaderCode": "290626",
+                "vlcName": "SANGEETA DEVI",
+                "milkWeightLtr": 20.2,
+                "fatPercentage": 4.5,
+                "snfPercentage": 8.4,
+                "edited": false,
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "currentPage": 1,
+        "totalPages": 1,
+        "totalReports": 2
+    },
+    "GET supervisor/get-uploaded-sales-report": {
+        "message": "Sales reports fetched successfully ✅",
+        "data": [
+            {
+                "_id": 2,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "itemCode": "GH-01",
+                "itemName": "Ghee 1L",
+                "vlcUploaderCode": "290626",
+                "quantity": 4,
+                "docDate": "2026-12-19",
+                "edited": true,
+                "history": [
+                    {
+                        "_id": 1,
+                        "itemCode": "GH-01",
+                        "itemName": "Ghee 1L",
+                        "vlcUploaderCode": "290626",
+                        "quantity": 3,
+                        "docDate": "2026-12-19",
+                        "editedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            },
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "itemCode": "CF-50",
+                "itemName": "Cattle Feed 50kg",
+                "vlcUploaderCode": "290626",
+                "quantity": 2,
+                "docDate": "2026-12-19",
+                "edited": false,
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "currentPage": 1,
+        "totalPages": 1,
+        "totalReports": 2
+    },
+    "GET supervisor/vendor/{vendorId}/reports": {
+        "message": "Vendor reports fetched successfully",
+        "vendor": {
+            "_id": 7,
+            "name": "Sangeeta Devi",
+            "email": "sangeeta@example.com",
+            "phoneNo": "9876543210",
+            "route": 6,
+            "vendorId": "290626"
+        },
+        "milkReports": [
+            {
+                "DOC DATE": "2026-12-19",
+                "SHIFT": "Evening",
+                "VLC CODE": "290626",
+                "VLC NAME": "SANGEETA DEVI",
+                "MILK WEIGHT (Ltr)": 19,
+                "FAT %": 4.2,
+                "SNF %": 8.1,
+                "edited": true,
+                "history": [
+                    {
+                        "DOC DATE": "2026-12-19",
+                        "SHIFT": "Evening",
+                        "VLC CODE": "290626",
+                        "VLC NAME": "SANGEETA DEVI",
+                        "MILK WEIGHT (Ltr)": 18.5,
+                        "FAT %": 4.2,
+                        "SNF %": 8.1,
+                        "EDITED ON": "2026-12-20"
+                    }
+                ]
+            },
+            {
+                "DOC DATE": "2026-12-19",
+                "SHIFT": "Morning",
+                "VLC CODE": "290626",
+                "VLC NAME": "SANGEETA DEVI",
+                "MILK WEIGHT (Ltr)": 20.2,
+                "FAT %": 4.5,
+                "SNF %": 8.4,
+                "edited": false,
+                "history": []
+            }
+        ],
+        "salesReports": [
+            {
+                "DOC DATE": "2026-12-19",
+                "VLC CODE": "290626",
+                "ITEM CODE": "GH-01",
+                "ITEM NAME": "Ghee 1L",
+                "QUANTITY": 4,
+                "edited": true,
+                "history": [
+                    {
+                        "DOC DATE": "2026-12-19",
+                        "VLC CODE": "290626",
+                        "ITEM CODE": "GH-01",
+                        "ITEM NAME": "Ghee 1L",
+                        "QUANTITY": 3,
+                        "EDITED ON": "2026-12-20"
+                    }
+                ]
+            },
+            {
+                "DOC DATE": "2026-12-19",
+                "VLC CODE": "290626",
+                "ITEM CODE": "CF-50",
+                "ITEM NAME": "Cattle Feed 50kg",
+                "QUANTITY": 2,
+                "edited": false,
+                "history": []
+            }
+        ],
+        "assetsReports": [
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290626",
+                "rtNo": "6",
+                "vlcName": "SANGEETA DEVI",
+                "ekoDps": 2,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [
+                    {
+                        "_id": 1,
+                        "vlcName": "SANGEETA DEVI",
+                        "ekoDps": "1",
+                        "bondKanha": "0",
+                        "ekoBond": "0",
+                        "ewsPlatform": "0",
+                        "ewsDisplay": "0",
+                        "battery": "1",
+                        "solarPanel": "0",
+                        "controller": "0",
+                        "aluCan": "0",
+                        "aluLid": "0",
+                        "ssCan": "0",
+                        "ssLid": "0",
+                        "pvcCan": "0",
+                        "pvcLid": "0",
+                        "charger12V": "0",
+                        "keyboard": "0",
+                        "ssPlunger": "0",
+                        "stirrer": "0",
+                        "thermalPrinter": "0",
+                        "remark": "",
+                        "changedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "totalMilkQuantity": 39.2,
+        "avgSNF": 8.25,
+        "avgFAT": 4.35,
+        "dateRange": {
+            "startingDate": "2026-12-19",
+            "endingDate": "2026-12-19"
+        },
+        "eachDayMilkStats": [
+            {
+                "date": "2026-12-19",
+                "MORNING": 20.2,
+                "EVENING": 19
+            }
+        ]
+    },
+    "GET vendor/get-issued-assets": {
+        "success": true,
+        "data": [
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "vlcCode": "290626",
+                "rtNo": "6",
+                "vlcName": "SANGEETA DEVI",
+                "ekoDps": 2,
+                "bondKanha": 0,
+                "ekoBond": 0,
+                "ewsPlatform": 0,
+                "ewsDisplay": 0,
+                "battery": 1,
+                "solarPanel": 0,
+                "controller": 0,
+                "aluCan": 0,
+                "aluLid": 0,
+                "ssCan": 0,
+                "ssLid": 0,
+                "pvcCan": 0,
+                "pvcLid": 0,
+                "charger12V": 0,
+                "keyboard": 0,
+                "ssPlunger": 0,
+                "stirrer": 0,
+                "thermalPrinter": 0,
+                "remark": "",
+                "history": [
+                    {
+                        "_id": 1,
+                        "vlcName": "SANGEETA DEVI",
+                        "ekoDps": "1",
+                        "bondKanha": "0",
+                        "ekoBond": "0",
+                        "ewsPlatform": "0",
+                        "ewsDisplay": "0",
+                        "battery": "1",
+                        "solarPanel": "0",
+                        "controller": "0",
+                        "aluCan": "0",
+                        "aluLid": "0",
+                        "ssCan": "0",
+                        "ssLid": "0",
+                        "pvcCan": "0",
+                        "pvcLid": "0",
+                        "charger12V": "0",
+                        "keyboard": "0",
+                        "ssPlunger": "0",
+                        "stirrer": "0",
+                        "thermalPrinter": "0",
+                        "remark": "",
+                        "changedOn": "2026-12-20T11:01:42.000Z"
+                    }
+                ],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ]
+    },
+    "GET vendor/get-milk-report": {
+        "success": true,
+        "data": [
+            {
+                "docDate": "19-12-2026",
+                "shift": "Morning",
+                "vlcUploaderCode": "290626",
+                "vlcName": "SANGEETA DEVI",
+                "milkWeightLtr": 20.2,
+                "fatPercentage": 4.5,
+                "snfPercentage": 8.4,
+                "edited": false,
+                "history": []
+            },
+            {
+                "docDate": "19-12-2026",
+                "shift": "Evening",
+                "vlcUploaderCode": "290626",
+                "vlcName": "SANGEETA DEVI",
+                "milkWeightLtr": 19,
+                "fatPercentage": 4.2,
+                "snfPercentage": 8.1,
+                "edited": true,
+                "history": [
+                    {
+                        "DOC DATE": "19-12-2026",
+                        "SHIFT": "Evening",
+                        "VLC CODE": "290626",
+                        "VLC NAME": "SANGEETA DEVI",
+                        "MILK WEIGHT (Ltr)": 18.5,
+                        "FAT %": 4.2,
+                        "SNF %": 8.1,
+                        "EDITED ON": "20-12-2026"
+                    }
+                ]
+            }
+        ],
+        "pagination": {
+            "page": 1,
+            "limit": 20,
+            "total": 2,
+            "totalPages": 1
+        }
+    },
+    "GET vendor/get-sales-report": {
+        "success": true,
+        "data": [
+            {
+                "docDate": "2026-12-19",
+                "vlcUploaderCode": "290626",
+                "itemCode": "CF-50",
+                "itemName": "Cattle Feed 50kg",
+                "quantity": 2,
+                "edited": false,
+                "history": []
+            },
+            {
+                "docDate": "2026-12-19",
+                "vlcUploaderCode": "290626",
+                "itemCode": "GH-01",
+                "itemName": "Ghee 1L",
+                "quantity": 4,
+                "edited": true,
+                "history": [
+                    {
+                        "DOC DATE": "2026-12-19",
+                        "VLC CODE": "290626",
+                        "ITEM CODE": "GH-01",
+                        "ITEM NAME": "Ghee 1L",
+                        "QUANTITY": 3,
+                        "EDITED ON": "2026-12-20"
+                    }
+                ]
+            }
+        ],
+        "pagination": {
+            "page": 1,
+            "limit": 20,
+            "total": 2,
+            "totalPages": 1
+        }
+    },
+    "GET vendor/profile-details": {
+        "success": true,
+        "data": {
+            "_id": 7,
+            "name": "Sangeeta Devi",
+            "email": "sangeeta@example.com",
+            "phoneNo": "9876543210",
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "vendorId": "290626",
+            "route": 6,
+            "onboardedBy": 4,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "PATCH records/*/{id}/enable-disable": {
+        "message": "Milk report disabled successfully."
+    },
+    "PATCH records/*/{id}/restore": {
+        "message": "Milk report restored successfully."
+    },
+    "PATCH sub-admin/enable-disable-supervisor/{user}": {
+        "message": "Supervisor disabled successfully."
+    },
+    "PATCH sub-admin/enable-disable-vendor/{user}": {
+        "message": "Vendor disabled successfully."
+    },
+    "PATCH sub-admin/enable-vendor/{user}": {
+        "message": "Vendor enabled successfully."
+    },
+    "PATCH sub-admin/soft-delete-supervisor/{user}": {
+        "message": "Supervisor deleted successfully."
+    },
+    "PATCH sub-admin/soft-delete-vendor/{user}": {
+        "message": "Vendor deleted successfully."
+    },
+    "PATCH super-admin/admins/{user}/enable-disable": {
+        "message": "Admin disabled successfully."
+    },
+    "POST admin/add-issued-assets": {
+        "message": "Issued assets added successfully.",
+        "data": {
+            "_id": 1,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 1,
+            "subAdminId": 4,
+            "ekoDps": 10,
+            "bondKanha": 0,
+            "ekoBond": 0,
+            "ewsPlatform": 0,
+            "ewsDisplay": 0,
+            "battery": 5,
+            "solarPanel": 0,
+            "controller": 0,
+            "aluCan": 0,
+            "aluLid": 0,
+            "ssCan": 0,
+            "ssLid": 0,
+            "pvcCan": 0,
+            "pvcLid": 0,
+            "charger12V": 0,
+            "keyboard": 0,
+            "ssPlunger": 0,
+            "stirrer": 0,
+            "thermalPrinter": 0,
+            "history": [],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST admin/add-route": {
+        "message": "Route added successfully.",
+        "route": {
+            "_id": 46,
+            "route": 6,
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST admin/add-zone": {
+        "message": "Zone added successfully.",
+        "zone": {
+            "_id": 1,
+            "name": "1",
+            "subAdminCount": 0,
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST admin/disable-maintenance-mode": {
+        "message": "Maintenance mode disabled successfully."
+    },
+    "POST admin/enable-maintenance-mode": {
+        "message": "Maintenance mode enabled successfully."
+    },
+    "POST admin/fixed-inventory": {
+        "message": "Fixed Inventory issued successfully.",
+        "data": {
+            "_id": 1,
+            "subAdminId": 4,
+            "items": [
+                {
+                    "_id": 1,
+                    "itemName": "Chair",
+                    "issuedQuantity": 6,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 1,
+                            "action": "ISSUED",
+                            "quantity": 4,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        },
+                        {
+                            "_id": 3,
+                            "action": "UPDATED",
+                            "quantity": 6,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Admin updated issued quantity"
+                        }
+                    ]
+                },
+                {
+                    "_id": 2,
+                    "itemName": "Table",
+                    "issuedQuantity": 1,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 2,
+                            "action": "ISSUED",
+                            "quantity": 1,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        }
+                    ]
+                }
+            ],
+            "uploadedFileName": "upload.xlsx",
+            "uploadedRows": [
+                {
+                    "Qty": "4",
+                    "Item Name": "Chair"
+                },
+                {
+                    "Qty": "1",
+                    "Item Name": "Table"
+                }
+            ],
+            "catalog": [
+                "Chair",
+                "Table"
+            ],
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST admin/fixed-inventory/upload": {
+        "message": "Fixed Inventory uploaded successfully.",
+        "data": {
+            "_id": 1,
+            "subAdminId": 4,
+            "items": [
+                {
+                    "_id": 1,
+                    "itemName": "Chair",
+                    "issuedQuantity": 4,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 1,
+                            "action": "ISSUED",
+                            "quantity": 4,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        }
+                    ]
+                },
+                {
+                    "_id": 2,
+                    "itemName": "Table",
+                    "issuedQuantity": 1,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 2,
+                            "action": "ISSUED",
+                            "quantity": 1,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        }
+                    ]
+                }
+            ],
+            "uploadedFileName": "upload.xlsx",
+            "uploadedRows": [
+                {
+                    "Item Name": "Chair",
+                    "Qty": "4"
+                },
+                {
+                    "Item Name": "Table",
+                    "Qty": "1"
+                }
+            ],
+            "catalog": [
+                "Chair",
+                "Table"
+            ],
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST admin/import-sub-admins": {
+        "message": "All 1 sub-admins imported successfully.",
+        "summary": {
+            "total": 1,
+            "created": 1,
+            "failed": 0
+        },
+        "results": [
+            {
+                "row": 2,
+                "name": "Mohan Lal",
+                "email": "mohan@example.com",
+                "code": "North",
+                "status": "created",
+                "message": "Created.",
+                "_id": 5
+            }
+        ]
+    },
+    "POST admin/import-supervisors": {
+        "message": "All 1 supervisors imported successfully.",
+        "summary": {
+            "total": 1,
+            "created": 1,
+            "failed": 0
+        },
+        "results": [
+            {
+                "row": 2,
+                "name": "Dinesh",
+                "email": "dinesh@example.com",
+                "code": "100002",
+                "subAdmin": "rakesh@example.com",
+                "status": "created",
+                "message": "Created.",
+                "_id": 8
+            }
+        ]
+    },
+    "POST admin/import-vendors": {
+        "message": "Imported 1 of 2 vendors; 1 row(s) failed.",
+        "summary": {
+            "total": 2,
+            "created": 1,
+            "failed": 1
+        },
+        "results": [
+            {
+                "row": 2,
+                "name": "Ram",
+                "email": "ram@example.com",
+                "code": "290627",
+                "supervisor": "Suresh Kumar (100001)",
+                "subAdmin": "rakesh@example.com",
+                "status": "created",
+                "message": "Created.",
+                "_id": 9
+            },
+            {
+                "row": 3,
+                "name": "No Email",
+                "email": "",
+                "code": "290628",
+                "supervisor": "Suresh Kumar (100001)",
+                "subAdmin": "rakesh@example.com",
+                "status": "failed",
+                "message": "The Email column is required."
+            }
+        ]
+    },
+    "POST admin/onboard-sub-admin": {
+        "message": "Sub-admin onboarded successfully. They can sign in with an emailed OTP.",
+        "subAdmin": {
+            "_id": 4,
+            "id": 4,
+            "uniqueId": "SB2612201631429MW6WSGYWDXLVMYZC2",
+            "name": "Rakesh Singh",
+            "nickName": "Rakesh",
+            "email": "rakesh@example.com",
+            "phoneNo": "9876543210",
+            "role": "SubAdmin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": "North",
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "zones": [
+                {
+                    "_id": 1,
+                    "name": "North"
+                }
+            ],
+            "supervisorRoutes": []
+        }
+    },
+    "POST admin/onboard-supervisor": {
+        "message": "Supervisor onboarded successfully under Sub Admin Rakesh Singh.",
+        "supervisor": {
+            "_id": 6,
+            "id": 6,
+            "uniqueId": "SPVMYZC2261220163142GKCXDZRADZT3",
+            "name": "Suresh Kumar",
+            "nickName": null,
+            "email": "suresh@example.com",
+            "phoneNo": "9876543210",
+            "role": "Supervisor",
+            "vendorId": null,
+            "supervisorId": "100001",
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "supervisorRoutes": [
+                6,
+                7
+            ]
+        }
+    },
+    "POST admin/onboard-vendor": {
+        "message": "Vendor onboarded successfully under Sub Admin Rakesh Singh.",
+        "vendor": {
+            "_id": 7,
+            "id": 7,
+            "uniqueId": "VNVMYZC2RADZT3261220163142T9HFJW",
+            "name": "Sangeeta Devi",
+            "nickName": null,
+            "email": "sangeeta@example.com",
+            "phoneNo": "9876543210",
+            "role": "Vendor",
+            "vendorId": "290626",
+            "supervisorId": null,
+            "zone": null,
+            "route": 6,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "assignedSupervisorId": 6,
+            "assignedSupervisor": {
+                "_id": 6,
+                "name": "Suresh Kumar",
+                "supervisorId": "100001"
+            },
+            "supervisorRoutes": []
+        }
+    },
+    "POST admin/queue/failed/retry-all": {
+        "message": "1 failed job(s) put back in the queue."
+    },
+    "POST admin/queue/failed/{uuid}/retry": {
+        "message": "The job was put back in the queue."
+    },
+    "POST admin/update-issued-assets": {
+        "message": "Issued assets updated successfully.",
+        "data": {
+            "_id": 1,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 1,
+            "subAdminId": 4,
+            "ekoDps": 12,
+            "bondKanha": 0,
+            "ekoBond": 0,
+            "ewsPlatform": 0,
+            "ewsDisplay": 0,
+            "battery": 5,
+            "solarPanel": 0,
+            "controller": 0,
+            "aluCan": 0,
+            "aluLid": 0,
+            "ssCan": 0,
+            "ssLid": 0,
+            "pvcCan": 0,
+            "pvcLid": 0,
+            "charger12V": 0,
+            "keyboard": 0,
+            "ssPlunger": 0,
+            "stirrer": 0,
+            "thermalPrinter": 0,
+            "history": [
+                {
+                    "_id": 1,
+                    "ekoDps": "10",
+                    "bondKanha": "0",
+                    "ekoBond": "0",
+                    "ewsPlatform": "0",
+                    "ewsDisplay": "0",
+                    "battery": "5",
+                    "solarPanel": "0",
+                    "controller": "0",
+                    "aluCan": "0",
+                    "aluLid": "0",
+                    "ssCan": "0",
+                    "ssLid": "0",
+                    "pvcCan": "0",
+                    "pvcLid": "0",
+                    "charger12V": "0",
+                    "keyboard": "0",
+                    "ssPlunger": "0",
+                    "stirrer": "0",
+                    "thermalPrinter": "0",
+                    "changedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST auth": {
+        "message": "Authorized",
+        "user": {
+            "_id": 1,
+            "id": 1,
+            "uniqueId": "SA2612201627426BAMA5QDQFMGL2RSPL",
+            "name": "Asha Sharma",
+            "nickName": null,
+            "email": "asha@example.com",
+            "phoneNo": "9916231953",
+            "role": "SuperAdmin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "5088 Roberto Plain Apt. 097",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": "2026-12-20T10:57:42.000Z",
+            "createdAt": "2026-12-20T10:57:42.000Z",
+            "updatedAt": "2026-12-20T10:57:42.000Z"
+        },
+        "permissions": [
+            "profile.view",
+            "password.manage",
+            "security.manage",
+            "dashboard.admin",
+            "maintenance.manage"
+        ]
+    },
+    "POST auth/forgot-password": {
+        "message": "If the account exists, a code has been sent to its email."
+    },
+    "POST auth/logout": {
+        "message": "Logged out successfully."
+    },
+    "POST auth/passkey/options": {
+        "challengeId": "z2Fk0WAyOcTCuizyqCZlviY2QsJ2WPQeCWBNMIdD",
+        "options": {
+            "challenge": "cm9LSmM0NW1oQmJsbFI1d2FsYnI1UWE2TG1jeGhzNHQ",
+            "rpId": "127.0.0.1",
+            "allowCredentials": [],
+            "userVerification": "preferred"
+        }
+    },
+    "POST auth/reset-password": {
+        "message": "Password updated. You can now sign in with it."
+    },
+    "POST auth/security/passkeys/options": {
+        "challengeId": "CPbTWXZACrQWl0sukhubVoGd1hphgeQVzIK6V1Sr",
+        "options": {
+            "challenge": "d3MxWXc4YmtCRzE1QThDNA",
+            "rp": {
+                "id": "127.0.0.1",
+                "name": "DholpurFresh"
+            },
+            "user": {
+                "id": "MQ",
+                "name": "asha@example.com",
+                "displayName": "Asha Sharma"
+            },
+            "pubKeyCredParams": [],
+            "authenticatorSelection": {
+                "requireResidentKey": true,
+                "userVerification": "preferred",
+                "residentKey": "required"
+            },
+            "attestation": "none",
+            "excludeCredentials": []
+        }
+    },
+    "POST auth/security/two-factor": {
+        "secret": "shown-once",
+        "otpauthUrl": "shown-once",
+        "qrCode": "data:image/svg+xml;base64,…"
+    },
+    "POST auth/security/two-factor/confirm": {
+        "message": "Two-factor authentication is on.",
+        "recoveryCodes": [
+            "zzuwb-hf282",
+            "slgv5-l2ddf",
+            "qilyr-aevro",
+            "ap2bk-2gznk",
+            "p2ez8-aa96i"
+        ]
+    },
+    "POST auth/security/two-factor/recovery-codes": {
+        "message": "New recovery codes generated.",
+        "recoveryCodes": [
+            "bce4b-3j1ti",
+            "fcysl-pu5xl",
+            "yv1fk-d0js6",
+            "dppq8-w781e",
+            "vgscd-2wruy"
+        ]
+    },
+    "POST auth/send-set-password-otp": {
+        "message": "OTP sent successfully to your registered email."
+    },
+    "POST auth/set-or-update-password": {
+        "message": "Password set/updated successfully ✅"
+    },
+    "POST auth/signin": {
+        "message": "OTP sent successfully"
+    },
+    "POST auth/signin-password": {
+        "message": "Account verified successfully",
+        "token": "12|your-access-token",
+        "user": {
+            "_id": 1,
+            "id": 1,
+            "uniqueId": "SA2612201627426BAMA5QDQFMGL2RSPL",
+            "name": "Asha Sharma",
+            "nickName": null,
+            "email": "asha@example.com",
+            "phoneNo": "9916231953",
+            "role": "SuperAdmin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "5088 Roberto Plain Apt. 097",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": "2026-12-20T10:57:42.000Z",
+            "createdAt": "2026-12-20T10:57:42.000Z",
+            "updatedAt": "2026-12-20T10:57:42.000Z"
+        }
+    },
+    "POST auth/two-factor-challenge": {
+        "message": "Account verified successfully",
+        "token": "12|your-access-token",
+        "user": {
+            "_id": 1,
+            "id": 1,
+            "uniqueId": "SA2612201627426BAMA5QDQFMGL2RSPL",
+            "name": "Asha Sharma",
+            "nickName": null,
+            "email": "asha@example.com",
+            "phoneNo": "9916231953",
+            "role": "SuperAdmin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "5088 Roberto Plain Apt. 097",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T10:57:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST auth/vendor-supervisor-signin": {
+        "message": "OTP sent successfully",
+        "role": "Supervisor"
+    },
+    "POST auth/vendor-supervisor-verify-account": {
+        "message": "Account verified successfully",
+        "token": "12|your-access-token",
+        "role": "Supervisor",
+        "user": {
+            "_id": 6,
+            "id": 6,
+            "uniqueId": "SPVMYZC2261220163142GKCXDZRADZT3",
+            "name": "Suresh Kumar",
+            "nickName": null,
+            "email": "suresh@example.com",
+            "phoneNo": "9876543210",
+            "role": "Supervisor",
+            "vendorId": null,
+            "supervisorId": "100001",
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST auth/verify-account": {
+        "message": "Account verified successfully",
+        "token": "12|your-access-token",
+        "user": {
+            "_id": 1,
+            "id": 1,
+            "uniqueId": "SA2612201627426BAMA5QDQFMGL2RSPL",
+            "name": "Asha Sharma",
+            "nickName": null,
+            "email": "asha@example.com",
+            "phoneNo": "9916231953",
+            "role": "SuperAdmin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "5088 Roberto Plain Apt. 097",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": "2026-12-20T10:57:42.000Z",
+            "createdAt": "2026-12-20T10:57:42.000Z",
+            "updatedAt": "2026-12-20T10:57:42.000Z"
+        }
+    },
+    "POST auth/verify-password": {
+        "message": "Password verified."
+    },
+    "POST sub-admin/add-assets-report": {
+        "message": "New asset record created and UsedAssets updated successfully ✅",
+        "data": {
+            "_id": 1,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "vlcCode": "290626",
+            "rtNo": "6",
+            "vlcName": "SANGEETA DEVI",
+            "ekoDps": 1,
+            "bondKanha": 0,
+            "ekoBond": 0,
+            "ewsPlatform": 0,
+            "ewsDisplay": 0,
+            "battery": 1,
+            "solarPanel": 0,
+            "controller": 0,
+            "aluCan": 0,
+            "aluLid": 0,
+            "ssCan": 0,
+            "ssLid": 0,
+            "pvcCan": 0,
+            "pvcLid": 0,
+            "charger12V": 0,
+            "keyboard": 0,
+            "ssPlunger": 0,
+            "stirrer": 0,
+            "thermalPrinter": 0,
+            "remark": "",
+            "history": [],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST sub-admin/add-sales-report": {
+        "message": "Sales report added successfully ✅",
+        "report": {
+            "_id": 2,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "itemCode": "GH-01",
+            "itemName": "Ghee 1L",
+            "vlcUploaderCode": "290626",
+            "quantity": 3,
+            "docDate": "2026-12-19",
+            "edited": false,
+            "history": [],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST sub-admin/auto-disable-inactive-vendors": {
+        "message": "Inactive vendors disabled successfully.",
+        "disabledCount": 0,
+        "thresholdDate": "2026-12-13T00:00:00+05:30"
+    },
+    "POST sub-admin/bulk-delete-milk-reports": {
+        "message": "Deleted 1 milk report(s) for 2026-12-19 (Morning).",
+        "deletedCount": 1
+    },
+    "POST sub-admin/fixed-inventory/use": {
+        "message": "Fixed Inventory usage recorded.",
+        "data": {
+            "_id": 1,
+            "subAdminId": 4,
+            "items": [
+                {
+                    "_id": 1,
+                    "itemName": "Chair",
+                    "issuedQuantity": 6,
+                    "usedQuantity": 2,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 1,
+                            "action": "ISSUED",
+                            "quantity": 4,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        },
+                        {
+                            "_id": 3,
+                            "action": "UPDATED",
+                            "quantity": 6,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Admin updated issued quantity"
+                        }
+                    ]
+                },
+                {
+                    "_id": 2,
+                    "itemName": "Table",
+                    "issuedQuantity": 1,
+                    "usedQuantity": 0,
+                    "disabled": false,
+                    "deleted": false,
+                    "history": [
+                        {
+                            "_id": 2,
+                            "action": "ISSUED",
+                            "quantity": 1,
+                            "changedBy": 1,
+                            "changedOn": "2026-12-20T11:01:42.000Z",
+                            "note": "Issued from Excel"
+                        }
+                    ]
+                }
+            ],
+            "uploadedFileName": "upload.xlsx",
+            "uploadedRows": [
+                {
+                    "Qty": "4",
+                    "Item Name": "Chair"
+                },
+                {
+                    "Qty": "1",
+                    "Item Name": "Table"
+                }
+            ],
+            "catalog": [
+                "Chair",
+                "Table"
+            ],
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST sub-admin/import-supervisors": {
+        "message": "All 1 supervisors imported successfully.",
+        "summary": {
+            "total": 1,
+            "created": 1,
+            "failed": 0
+        },
+        "results": [
+            {
+                "row": 2,
+                "name": "Dinesh",
+                "email": "four@example.com",
+                "code": "100004",
+                "status": "created",
+                "message": "Created.",
+                "_id": 12
+            }
+        ]
+    },
+    "POST sub-admin/import-vendors": {
+        "message": "Imported 1 of 2 vendors; 1 row(s) failed.",
+        "summary": {
+            "total": 2,
+            "created": 1,
+            "failed": 1
+        },
+        "results": [
+            {
+                "row": 2,
+                "name": "Ram",
+                "email": "one@example.com",
+                "code": "290631",
+                "supervisor": "Suresh Kumar (100001)",
+                "status": "created",
+                "message": "Created.",
+                "_id": 13
+            },
+            {
+                "row": 3,
+                "name": "No Email",
+                "email": "",
+                "code": "290632",
+                "supervisor": "Suresh Kumar (100001)",
+                "status": "failed",
+                "message": "The Email column is required."
+            }
+        ]
+    },
+    "POST sub-admin/manual-milk-report-entry": {
+        "message": "Milk report entry saved successfully.",
+        "data": {
+            "_id": 2,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "docDate": "2026-12-19",
+            "shift": "Evening",
+            "vlcUploaderCode": "290626",
+            "vlcName": "SANGEETA DEVI",
+            "milkWeightLtr": 18.5,
+            "fatPercentage": 4.2,
+            "snfPercentage": 8.1,
+            "edited": false,
+            "history": [],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST sub-admin/milk-van-timetable": {
+        "message": "Milk van timetable uploaded successfully.",
+        "timetable": {
+            "_id": 1,
+            "subAdminId": 4,
+            "originalFileName": "upload.xlsx",
+            "sheetName": "Sheet1",
+            "columns": [
+                "Route Name",
+                "RT NO.",
+                "Vehicle No."
+            ],
+            "rows": [
+                {
+                    "_id": 1,
+                    "disabled": false,
+                    "deleted": false,
+                    "routeNumber": "6",
+                    "RT NO.": "6",
+                    "Route Name": "Lakhana",
+                    "Vehicle No.": "RJ11 GA 1234"
+                },
+                {
+                    "_id": 2,
+                    "disabled": false,
+                    "deleted": false,
+                    "routeNumber": "7",
+                    "RT NO.": "7",
+                    "Route Name": "Bari",
+                    "Vehicle No.": "RJ11 GA 5678"
+                }
+            ],
+            "uploadedAt": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST sub-admin/onboard-supervisor": {
+        "message": "Supervisor onboarded successfully.",
+        "subAdmin": {
+            "_id": 10,
+            "id": 10,
+            "uniqueId": "SPVMYZC2261220163142HZRG9DECEXBR",
+            "name": "Mahesh",
+            "nickName": null,
+            "email": "mahesh@example.com",
+            "phoneNo": "9876543210",
+            "role": "Supervisor",
+            "vendorId": null,
+            "supervisorId": "100003",
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "supervisorRoutes": [
+                7
+            ]
+        }
+    },
+    "POST sub-admin/onboard-vendor": {
+        "message": "Vendor onboarded successfully.",
+        "subAdmin": {
+            "_id": 11,
+            "id": 11,
+            "uniqueId": "VNVMYZC2ECEXBR261220163142J8Y2H4",
+            "name": "Geeta",
+            "nickName": null,
+            "email": "geeta@example.com",
+            "phoneNo": "9876543210",
+            "role": "Vendor",
+            "vendorId": "290630",
+            "supervisorId": null,
+            "zone": null,
+            "route": 7,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "assignedSupervisorId": 10,
+            "assignedSupervisor": {
+                "_id": 10,
+                "name": "Mahesh",
+                "supervisorId": "100003"
+            },
+            "supervisorRoutes": []
+        }
+    },
+    "POST sub-admin/send-set-password-otp": {
+        "message": "OTP sent successfully to your registered email."
+    },
+    "POST sub-admin/set-or-update-password": {
+        "message": "Password set/updated successfully ✅"
+    },
+    "POST sub-admin/update-assets-report": {
+        "message": "Assets record updated successfully ✅",
+        "data": {
+            "_id": 1,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "vlcCode": "290626",
+            "rtNo": "6",
+            "vlcName": "SANGEETA DEVI",
+            "ekoDps": 2,
+            "bondKanha": 0,
+            "ekoBond": 0,
+            "ewsPlatform": 0,
+            "ewsDisplay": 0,
+            "battery": 1,
+            "solarPanel": 0,
+            "controller": 0,
+            "aluCan": 0,
+            "aluLid": 0,
+            "ssCan": 0,
+            "ssLid": 0,
+            "pvcCan": 0,
+            "pvcLid": 0,
+            "charger12V": 0,
+            "keyboard": 0,
+            "ssPlunger": 0,
+            "stirrer": 0,
+            "thermalPrinter": 0,
+            "remark": "",
+            "history": [
+                {
+                    "_id": 1,
+                    "vlcName": "SANGEETA DEVI",
+                    "ekoDps": "1",
+                    "bondKanha": "0",
+                    "ekoBond": "0",
+                    "ewsPlatform": "0",
+                    "ewsDisplay": "0",
+                    "battery": "1",
+                    "solarPanel": "0",
+                    "controller": "0",
+                    "aluCan": "0",
+                    "aluLid": "0",
+                    "ssCan": "0",
+                    "ssLid": "0",
+                    "pvcCan": "0",
+                    "pvcLid": "0",
+                    "charger12V": "0",
+                    "keyboard": "0",
+                    "ssPlunger": "0",
+                    "stirrer": "0",
+                    "thermalPrinter": "0",
+                    "remark": "",
+                    "changedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "POST sub-admin/upload-assets-excel": {
+        "message": "Assets Excel upload finished. 1 inserted, 0 updated.",
+        "inserted": 1,
+        "updated": 0,
+        "merged": [],
+        "skipped": [],
+        "detailedErrors": []
+    },
+    "POST sub-admin/upload-excel-file": {
+        "message": "Excel data extracted & saved successfully ✅",
+        "rows": [
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "docDate": "2026-12-19",
+                "shift": "Morning",
+                "vlcUploaderCode": "290626",
+                "vlcName": "SANGEETA DEVI",
+                "milkWeightLtr": 20.2,
+                "fatPercentage": 4.5,
+                "snfPercentage": 8.4,
+                "edited": false,
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "rowsLength": 1
+    },
+    "POST sub-admin/upload-sales-report": {
+        "message": "Sales Report Excel data extracted & saved successfully ✅",
+        "rows": [
+            {
+                "_id": 1,
+                "uploadedOn": "2026-12-20T11:01:42.000Z",
+                "uploadedBy": 4,
+                "itemCode": "CF-50",
+                "itemName": "Cattle Feed 50kg",
+                "vlcUploaderCode": "290626",
+                "quantity": 2,
+                "docDate": "2026-12-19",
+                "edited": false,
+                "history": [],
+                "disabled": false,
+                "deleted": false,
+                "createdAt": "2026-12-20T11:01:42.000Z",
+                "updatedAt": "2026-12-20T11:01:42.000Z"
+            }
+        ],
+        "rowsLength": 1
+    },
+    "POST super-admin/admins": {
+        "message": "Admin created successfully.",
+        "admin": {
+            "_id": 2,
+            "id": 2,
+            "uniqueId": "AD261220163142KVRG8QULF76QKWV2H9",
+            "name": "Vikas Gupta",
+            "nickName": null,
+            "email": "vikas@example.com",
+            "phoneNo": "9876543210",
+            "role": "Admin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "supervisorRoutes": []
+        }
+    },
+    "POST super-admin/admins/import": {
+        "message": "Imported 1 of 2 admins; 1 row(s) failed.",
+        "summary": {
+            "total": 2,
+            "created": 1,
+            "failed": 1
+        },
+        "results": [
+            {
+                "row": 2,
+                "name": "Neha Jain",
+                "email": "neha@example.com",
+                "code": "",
+                "status": "created",
+                "message": "Created.",
+                "_id": 3
+            },
+            {
+                "row": 3,
+                "name": "No Phone",
+                "email": "nophone@example.com",
+                "code": "",
+                "status": "failed",
+                "message": "The Phone Number column is required."
+            }
+        ]
+    },
+    "PUT admin/edit-route/{route}": {
+        "message": "Route updated successfully.",
+        "route": {
+            "_id": 46,
+            "route": 6,
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "PUT admin/edit-zone/{zone}": {
+        "message": "Zone updated successfully.",
+        "zone": {
+            "_id": 1,
+            "name": "North",
+            "subAdminCount": 0,
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "PUT admin/update-sub-admin/{user}": {
+        "message": "Sub-admin updated successfully.",
+        "subAdmin": {
+            "_id": 4,
+            "id": 4,
+            "uniqueId": "SB2612201631429MW6WSGYWDXLVMYZC2",
+            "name": "Rakesh Singh",
+            "nickName": "Rakesh",
+            "email": "rakesh@example.com",
+            "phoneNo": "9876543210",
+            "role": "SubAdmin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": "North",
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Dholpur",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "zones": [
+                {
+                    "_id": 1,
+                    "name": "North"
+                }
+            ],
+            "supervisorRoutes": []
+        }
+    },
+    "PUT sub-admin/milk-van-timetable/{routeNumber}": {
+        "message": "Timetable row updated.",
+        "timetable": {
+            "_id": 1,
+            "subAdminId": 4,
+            "originalFileName": "upload.xlsx",
+            "sheetName": "Sheet1",
+            "columns": [
+                "Route Name",
+                "RT NO.",
+                "Vehicle No."
+            ],
+            "rows": [
+                {
+                    "_id": 1,
+                    "disabled": false,
+                    "deleted": false,
+                    "routeNumber": "6",
+                    "RT NO.": "6",
+                    "Route Name": "Lakhana",
+                    "Vehicle No.": "RJ11 GA 9999"
+                },
+                {
+                    "_id": 2,
+                    "disabled": false,
+                    "deleted": false,
+                    "routeNumber": "7",
+                    "RT NO.": "7",
+                    "Route Name": "Bari",
+                    "Vehicle No.": "RJ11 GA 5678"
+                }
+            ],
+            "uploadedAt": "2026-12-20T11:01:42.000Z",
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "PUT sub-admin/update-milk-report/{milkReport}": {
+        "message": "Milk report updated successfully ✅",
+        "data": {
+            "_id": 2,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "docDate": "2026-12-19",
+            "shift": "Evening",
+            "vlcUploaderCode": "290626",
+            "vlcName": "SANGEETA DEVI",
+            "milkWeightLtr": 19,
+            "fatPercentage": 4.2,
+            "snfPercentage": 8.1,
+            "edited": true,
+            "history": [
+                {
+                    "_id": 1,
+                    "docDate": "2026-12-19",
+                    "shift": "Evening",
+                    "vlcUploaderCode": "290626",
+                    "vlcName": "SANGEETA DEVI",
+                    "milkWeightLtr": 18.5,
+                    "fatPercentage": 4.2,
+                    "snfPercentage": 8.1,
+                    "editedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "PUT sub-admin/update-sales-report/{salesReport}": {
+        "message": "Sales report updated successfully. History entry created.",
+        "data": {
+            "_id": 2,
+            "uploadedOn": "2026-12-20T11:01:42.000Z",
+            "uploadedBy": 4,
+            "itemCode": "GH-01",
+            "itemName": "Ghee 1L",
+            "vlcUploaderCode": "290626",
+            "quantity": 4,
+            "docDate": "2026-12-19",
+            "edited": true,
+            "history": [
+                {
+                    "_id": 1,
+                    "itemCode": "GH-01",
+                    "itemName": "Ghee 1L",
+                    "vlcUploaderCode": "290626",
+                    "quantity": 3,
+                    "docDate": "2026-12-19",
+                    "editedOn": "2026-12-20T11:01:42.000Z"
+                }
+            ],
+            "disabled": false,
+            "deleted": false,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z"
+        }
+    },
+    "PUT sub-admin/update-supervisor/{user}": {
+        "message": "Supervisor updated successfully.",
+        "supervisor": {
+            "_id": 10,
+            "id": 10,
+            "uniqueId": "SPVMYZC2261220163142HZRG9DECEXBR",
+            "name": "Mahesh",
+            "nickName": null,
+            "email": "mahesh@example.com",
+            "phoneNo": "9876543210",
+            "role": "Supervisor",
+            "vendorId": null,
+            "supervisorId": "100003",
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Bari",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "supervisorRoutes": [
+                7
+            ]
+        }
+    },
+    "PUT sub-admin/update-vendor/{user}": {
+        "message": "Vendor updated successfully.",
+        "vendor": {
+            "_id": 11,
+            "id": 11,
+            "uniqueId": "VNVMYZC2ECEXBR261220163142J8Y2H4",
+            "name": "Geeta",
+            "nickName": null,
+            "email": "geeta@example.com",
+            "phoneNo": "9876543210",
+            "role": "Vendor",
+            "vendorId": "290630",
+            "supervisorId": null,
+            "zone": null,
+            "route": 7,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Bari",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": 4,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "assignedSupervisorId": 10,
+            "assignedSupervisor": {
+                "_id": 10,
+                "name": "Mahesh",
+                "supervisorId": "100003"
+            },
+            "supervisorRoutes": []
+        }
+    },
+    "PUT super-admin/admins/{user}": {
+        "message": "Admin updated successfully.",
+        "admin": {
+            "_id": 2,
+            "id": 2,
+            "uniqueId": "AD261220163142KVRG8QULF76QKWV2H9",
+            "name": "Vikas Gupta",
+            "nickName": null,
+            "email": "vikas@example.com",
+            "phoneNo": "9876543210",
+            "role": "Admin",
+            "vendorId": null,
+            "supervisorId": null,
+            "zone": null,
+            "route": null,
+            "address": {
+                "addressLine": "Station Road",
+                "city": "Agra",
+                "state": "Rajasthan",
+                "pincode": "328001"
+            },
+            "onboardedBy": null,
+            "disabled": false,
+            "deleted": false,
+            "lastLogin": null,
+            "createdAt": "2026-12-20T11:01:42.000Z",
+            "updatedAt": "2026-12-20T11:01:42.000Z",
+            "supervisorRoutes": []
+        }
+    },
+    "PUT super-admin/login-settings": {
+        "message": "Login settings saved.",
+        "settings": {
+            "methods": {
+                "password": true,
+                "otp": true,
+                "passkey": true
+            },
+            "defaultMethod": "password",
+            "twoFactor": true
+        }
+    },
+    "PUT super-admin/roles/{role}": {
+        "message": "Permissions for Vendor updated.",
+        "permissions": [
+            "profile.view",
+            "vendor.profile.view",
+            "vendor.reports.view"
+        ]
+    }
+}

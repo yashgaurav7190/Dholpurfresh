@@ -1,0 +1,702 @@
+//
+// DholpurFresh additions on top of Skote. Uses Skote's own variables so the
+// pieces follow the light/dark theme.
+//
+
+// Wordmark in the navbar brand box (replaces Skote's image logos).
+.df-logo {
+    display: inline-flex;
+    align-items: center;
+    height: $header-height;
+    text-decoration: none;
+
+    .logo-lg {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-lg, .logo-sm {
+        > i {
+            font-size: 26px;
+            color: $primary;
+            background: rgba($white, 0.08);
+            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .df-logo-text {
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        color: $white;
+
+        strong {
+            font-weight: 700;
+            color: lighten($primary, 12%);
+        }
+    }
+}
+
+// Desktop only: on small screens Skote shows just the icon (logo-sm).
+@media (min-width: 992px) {
+    body:not(.vertical-collpsed) .df-logo .logo-lg {
+        display: inline-flex;
+    }
+}
+
+.logo-dark .df-logo-text {
+    color: $gray-800;
+}
+
+.df-menu-btn {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.df-area-badge {
+    padding: 0.45rem 0.85rem;
+    letter-spacing: 0.3px;
+}
+
+.df-user-btn {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+
+    .df-user-name {
+        line-height: 1.2;
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.df-dropdown-head {
+    padding: 0.5rem 1.25rem;
+    max-width: 240px;
+}
+
+.dropdown-menu.show {
+    display: block;
+    position: absolute;
+    top: 100%;
+    margin-top: 0;
+    min-width: 12rem;
+    animation: none;
+}
+
+// Mobile sidebar backdrop (the theme toggles the menu with jQuery; here React does).
+.df-backdrop {
+    position: fixed;
+    inset: $header-height 0 0 0;
+    background: rgba($black, 0.35);
+    z-index: 1000;
+}
+
+.df-sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba($white, 0.15) transparent;
+}
+
+// Anchor Skote's absolutely positioned footer to the bottom of the layout.
+#layout-wrapper {
+    position: relative;
+    min-height: 100vh;
+}
+
+// Stat widgets used on the dashboards.
+.df-stat {
+    .df-stat-icon {
+        width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 24px;
+    }
+}
+
+// Welcome card on the dashboards.
+.df-welcome {
+    .df-welcome-art {
+        max-height: 120px;
+    }
+}
+
+// Auth pages
+.df-auth {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba($primary, 0.12), rgba($info, 0.06)), var(--#{$prefix}body-bg);
+
+    .df-auth-brand {
+        width: 72px;
+        height: 72px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--#{$prefix}secondary-bg);
+        box-shadow: $box-shadow;
+        font-size: 34px;
+        color: $primary;
+    }
+
+    .df-otp-input {
+        letter-spacing: 0.6em;
+        font-size: 1.15rem;
+        text-align: center;
+        font-weight: 600;
+    }
+}
+
+// Clickable stat cards (dashboards).
+.df-stat-link {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.75rem 1.5rem rgba($primary, 0.12);
+    }
+}
+
+.df-loading {
+    min-height: 220px;
+}
+
+.df-empty {
+    padding: 4.5rem 0;
+}
+
+.df-route-pill {
+    padding: 0.5rem 0.9rem;
+}
+
+.df-auth-logo {
+    margin-top: -36px;
+    margin-bottom: 1rem;
+}
+
+// Search box with icon (Skote app-search style, for card headers).
+.df-search {
+    position: relative;
+    min-width: 240px;
+
+    > i {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $text-muted;
+    }
+
+    .form-control {
+        padding-left: 32px;
+        border-radius: 30px;
+        background-color: var(--#{$prefix}tertiary-bg);
+        border-color: transparent;
+    }
+}
+
+.df-empty-row {
+    padding: 2.5rem 0 !important;
+}
+
+.df-perm-table {
+    .df-perm-group td {
+        background-color: rgba($primary, 0.06);
+        color: $primary;
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .form-check-input {
+        width: 1.1rem;
+        height: 1.1rem;
+        cursor: pointer;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// DataTable (resources/js/skote/DataTable.tsx): Staterkit responsive-table
+// toolbar + DataTables controls, styled with Skote tokens.
+.df-datatable {
+    // One row: "Show N entries" + page filters on the left, search on the right.
+    .df-dt-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .df-dt-controls-start {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+        min-width: 0;
+
+        .form-select-sm {
+            min-width: 160px;
+        }
+    }
+
+    .df-dt-length {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: $font-weight-normal;
+        white-space: nowrap;
+        color: var(--#{$prefix}secondary-color);
+
+        .form-select {
+            width: auto;
+            min-width: 70px;
+        }
+    }
+
+    .df-dt-search {
+        width: 260px;
+        max-width: 100%;
+        margin-left: auto;
+    }
+
+    .df-dt-table {
+        thead th {
+            white-space: nowrap;
+            font-weight: $font-weight-semibold;
+            vertical-align: middle;
+        }
+
+        .df-dt-sortable {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            padding-right: 1.75rem;
+
+            &::before,
+            &::after {
+                position: absolute;
+                right: 0.6rem;
+                font-size: 0.55rem;
+                line-height: 1;
+                opacity: 0.3;
+            }
+
+            &::before {
+                content: "\25B2";
+                top: calc(50% - 0.6rem);
+            }
+
+            &::after {
+                content: "\25BC";
+                top: calc(50% + 0.05rem);
+            }
+
+            &.df-dt-asc::before,
+            &.df-dt-desc::after {
+                opacity: 1;
+                color: $primary;
+            }
+        }
+
+        tbody tr.df-dt-clickable {
+            cursor: pointer;
+        }
+    }
+
+    .df-dt-state {
+        padding: 2.5rem 0.75rem !important;
+    }
+
+    .df-dt-footer {
+        margin-top: 1rem;
+        row-gap: 0.75rem;
+    }
+
+    .df-dt-info {
+        color: var(--#{$prefix}body-color);
+    }
+
+    .pagination .page-link {
+        cursor: pointer;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .df-datatable {
+        .df-dt-search {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        .pagination {
+            flex-wrap: wrap;
+        }
+    }
+}
+
+.df-datatable.df-dt-compact .df-dt-controls {
+    margin-bottom: 0.75rem;
+}
+
+.df-datatable .df-dt-wrap {
+    white-space: normal;
+    min-width: 260px;
+    max-width: 520px;
+}
+
+.df-auth-brand-sm {
+    width: 72px;
+    height: 72px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--#{$prefix}secondary-bg);
+    box-shadow: $box-shadow;
+    font-size: 30px;
+    color: $primary;
+}
+
+// ---------------------------------------------------------------------------
+// Form Advanced components (resources/js/skote/form).
+.df-select2-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 1060;
+}
+
+.df-select2-invalid .select2-selection {
+    border-color: $form-invalid-border-color !important;
+}
+
+.select2-container--disabled .select2-selection {
+    background-color: var(--#{$prefix}tertiary-bg) !important;
+    cursor: not-allowed;
+}
+
+.df-phone-country {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 120px;
+}
+
+.df-datepicker {
+    position: relative;
+
+    .form-control[readonly] {
+        background-color: var(--#{$prefix}secondary-bg);
+        cursor: pointer;
+    }
+
+    .input-group-text {
+        cursor: pointer;
+    }
+}
+
+.df-datepicker-menu.datepicker-dropdown {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1060;
+    margin-top: 2px;
+    padding: 6px;
+
+    td,
+    th {
+        cursor: pointer;
+    }
+}
+
+.df-maxlength-badge {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 3px;
+    z-index: 2;
+}
+
+.df-dropzone {
+    cursor: pointer;
+    text-align: center;
+    border: 2px dashed var(--#{$prefix}border-color);
+    background: var(--#{$prefix}secondary-bg);
+    border-radius: 6px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover,
+    &.df-dropzone-active {
+        border-color: $primary;
+        background: rgba($primary, 0.04);
+    }
+
+    .dz-message {
+        margin: 0;
+        font-size: 1rem;
+    }
+}
+
+// Vertical rhythm inside ComponentCard bodies.
+.df-card-content > * + * {
+    margin-top: 1.25rem;
+}
+
+.df-pre-line {
+    white-space: pre-line;
+}
+
+.df-vlc-search {
+    min-width: min(100%, 340px);
+
+    .select2-container {
+        min-width: 260px;
+    }
+}
+
+.df-toast-container {
+    z-index: 1090;
+    margin-top: $header-height;
+}
+
+.df-usage {
+    min-width: 160px;
+}
+
+// Tree formation tree-grid
+.df-tree {
+    .df-tree-row {
+        cursor: pointer;
+    }
+
+    .df-tree-toggle {
+        width: 18px;
+    }
+
+    .df-tree-l1 > td {
+        background-color: rgba($info, 0.04);
+    }
+
+    .df-tree-l1 > td:first-child {
+        padding-left: 2.25rem;
+    }
+
+    .df-tree-route > td {
+        background-color: rgba($primary, 0.06);
+        color: $primary;
+        font-weight: $font-weight-semibold;
+        padding-left: 4rem;
+    }
+
+    .df-tree-l2 > td {
+        background-color: rgba($success, 0.04);
+    }
+
+    .df-tree-l2 > td:first-child {
+        padding-left: 4.75rem;
+    }
+}
+
+// Two-level tree (Sub Admin: supervisor -> vendors)
+.df-tree.df-tree-2 {
+    .df-tree-route > td {
+        padding-left: 2.25rem;
+    }
+
+    .df-tree-l2 > td:first-child {
+        padding-left: 3rem;
+    }
+}
+
+// Vertical rhythm between page sections (cards, filter bars).
+.df-stack > * + * {
+    margin-top: $grid-gutter-width;
+}
+
+.df-min-w-0 {
+    min-width: 0;
+}
+
+.df-qty-col {
+    width: 200px;
+}
+
+// Select2 used as a compact filter in DataTable toolbars.
+.df-filter-select {
+    min-width: 180px;
+}
+
+.df-cell-input {
+    min-width: 7rem;
+}
+
+// The page title bar already has its own bottom margin.
+.df-stack > .df-page-title + * {
+    margin-top: 0;
+}
+
+.df-tree td.text-wrap {
+    min-width: 240px;
+}
+
+// "or" divider on the sign-in card.
+.df-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: $text-muted;
+    font-size: $font-size-sm;
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--#{$prefix}border-color);
+    }
+}
+
+.df-qr {
+    width: 200px;
+    height: 200px;
+    background: #fff;
+}
+
+// Selectable option card (radio inside a bordered card).
+.df-choice {
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+// Action column of a wide table: stays visible while the rest scrolls.
+@media (min-width: 992px) {
+    .table > :not(caption) > * > .df-col-pinned {
+        position: sticky;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        background-color: var(--#{$prefix}card-bg);
+    }
+
+    .table > thead.table-light > * > .df-col-pinned {
+        background-color: var(--#{$prefix}table-bg);
+    }
+}
+
+// System logs: long file list scrolls; log text keeps its line breaks.
+.df-log-files {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.df-log-text {
+    white-space: pre-wrap;
+}
+
+// My Profile: header banner with the avatar overlapping it.
+.df-profile-banner {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    height: 110px;
+    padding-right: 1.25rem;
+
+    img {
+        height: 100px;
+    }
+}
+
+.df-profile-avatar {
+    margin-top: -4rem;
+    border: 4px solid var(--#{$prefix}card-bg);
+    border-radius: 50%;
+    background-color: var(--#{$prefix}card-bg);
+}
+
+.df-profile-stats {
+    display: flex;
+    flex-shrink: 0;
+
+    > div {
+        padding: 0 1.5rem;
+        border-left: 1px solid var(--#{$prefix}border-color);
+    }
+
+    > div:last-child {
+        padding-right: 0;
+    }
+
+    @media (max-width: 991.98px) {
+        > div:first-child {
+            padding-left: 0;
+            border-left: 0;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        > div {
+            flex: 1;
+            padding: 0 0.75rem;
+        }
+    }
+}
+
+// Icon + label + value line.
+.df-info-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--#{$prefix}border-color);
+
+    &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    // The 32-character ID wraps instead of widening the card.
+    .font-monospace {
+        white-space: normal !important;
+        word-break: break-all;
+    }
+}
+
+// Security rows: on phones the button drops below the text.
+.df-security-text {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+@media (max-width: 575.98px) {
+    .df-security-action {
+        width: 100%;
+        padding-left: 4rem;
+
+        > .d-flex {
+            justify-content: flex-start !important;
+        }
+    }
+}

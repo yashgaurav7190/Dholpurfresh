@@ -235,7 +235,7 @@ it('answers as the API documentation shows', function () {
     foreach ([$supervisor, $vendor] as $id) {
         $user = User::find($id);
         $call('POST auth/vendor-supervisor-signin', ['email' => $user->email]);
-        $call('POST auth/vendor-supervisor-verify-account', ['email' => $user->email, 'otp' => $code($user)]);
+        $call('POST auth/vendor-supervisor-verify-account', ['email' => $user->email, 'otp' => config('dholpur.otp.fixed_code')]);
     }
     actAs(User::find($supervisor));
     $call('GET supervisor/get-profile-details');
@@ -263,6 +263,7 @@ it('answers as the API documentation shows', function () {
     $call('DELETE sub-admin/delete-sales-report/{salesReport}', [], [$sale]);
     $call('POST sub-admin/bulk-delete-milk-reports', ['date' => $yesterday->toDateString(), 'shift' => 'Morning'], headers: ['X-Sub-Admin-Id' => (string) $sub]);
     $call('GET admin/history');
+    $call('POST super-admin/vendors/enable-all');
     $call('GET super-admin/logs');
     $call('GET super-admin/logs/entries', query: '?module=milk-reports');
     $super->withAccessToken($super->createToken('t')->accessToken);

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\Role;
 use App\Exceptions\ApiException;
 use App\Models\User;
 use App\Notifications\OtpCodeNotification;
@@ -114,19 +115,37 @@ class OtpService
 
     private function email(User $user, string $code, string $purpose): void
     {
-        if (! $this->isDemo($user)) {
+        if (! $this->isDemo($user) && $this->mobileCode($user) === null) {
             $user->notify(new OtpCodeNotification($code, $purpose, config('dholpur.otp.ttl_minutes')));
         }
     }
 
     private function generate(User $user): string
     {
+        if (($mobile = $this->mobileCode($user)) !== null) {
+            return $mobile;
+        }
+
         $fixed = (string) config('dholpur.otp.fixed_code');
         if ($this->isDemo($user) && app()->environment('local') && preg_match('/^\d{6}$/', $fixed)) {
             return $fixed;
         }
 
         return (string) random_int(100000, 999999);
+    }
+
+    /**
+     * Supervisors and vendors (mobile app) all use OTP_FIXED_CODE and are never
+     * emailed. Null when it is empty: they then get random emailed codes.
+     */
+    private function mobileCode(User $user): ?string
+    {
+        if (! in_array($user->role, [Role::Supervisor, Role::Vendor], true)) {
+            return null;
+        }
+        $code = (string) config('dholpur.otp.fixed_code');
+
+        return preg_match('/^\d{6}$/', $code) ? $code : null;
     }
 
     /** Demo accounts use a reserved .test address that can't receive email. */

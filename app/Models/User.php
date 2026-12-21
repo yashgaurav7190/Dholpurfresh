@@ -58,6 +58,7 @@ class User extends Authenticatable implements HasPasskeys
             'password' => 'hashed',
             'disabled' => 'boolean',
             'deleted' => 'boolean',
+            'enabled_at' => 'datetime',
             'otp_sent_at' => 'datetime',
             'otp_expires_at' => 'datetime',
             'password_otp_expires_at' => 'datetime',
@@ -77,6 +78,13 @@ class User extends Authenticatable implements HasPasskeys
                 $user->unique_id = UniqueUserId::generate($user);
             } elseif ($user->isDirty(['onboarded_by', 'supervisor_user_id'])) {
                 $user->unique_id = UniqueUserId::withCurrentParents($user);
+            }
+        });
+
+        // Restarts the time a vendor has to send milk (VendorActivityService).
+        static::updating(function (User $user) {
+            if ($user->isDirty('disabled') && ! $user->disabled) {
+                $user->setAttribute('enabled_at', now());
             }
         });
 

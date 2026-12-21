@@ -169,7 +169,7 @@ sequenceDiagram
   A-->>W: token (30 days) and user
 ```
 
-A passkey signs in directly and needs no second step. The mobile app always uses an email code.
+A passkey signs in directly and needs no second step. The mobile app always uses a code: Vendors and Supervisors enter the fixed code `OTP_FIXED_CODE` and are not emailed.
 
 Protection: a new code can be asked for after 60 seconds, 5 codes lock sending for 15 minutes, and 5 wrong tries cancel a code. Sign-in calls are also limited per email and per IP address.
 
@@ -575,7 +575,7 @@ erDiagram
 | `SUPER_ADMIN_EMAIL`, `_NAME`, `_PHONE` | first Super Admin | Used by `migrate --seed` |
 | `SANCTUM_EXPIRATION` | `43200` | Token lifetime in minutes (30 days) |
 | `OTP_MAIL_CONNECTION` | `deferred` | `database` sends code emails through the queue worker |
-| `OTP_FIXED_CODE` | empty | Demo accounts only, ignored outside `local` |
+| `OTP_FIXED_CODE` | empty | Fixed sign-in code for Vendors and Supervisors in every environment (no email sent; empty = random emailed code), and for demo accounts in `local` |
 | `VENDOR_INACTIVE_DAYS` | `7` | Days without milk before a vendor is disabled |
 | `UPLOAD_MAX_KB`, `USER_IMPORT_MAX_ROWS` | `10240`, `1000` | Upload limits |
 | `LOG_STACK`, `LOG_KEEP_DAYS` | `dated`, `10` | Logs per day, and how many days to keep |
@@ -604,7 +604,7 @@ Create the database and fill in `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` i
 CREATE DATABASE dholpurfresh CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Set `OTP_FIXED_CODE=123456` in `.env`, then:
+Set `OTP_FIXED_CODE=123456` in `.env` (this also becomes the code for every Supervisor and Vendor), then:
 
 ```bash
 php artisan migrate --seed
@@ -976,6 +976,7 @@ On a server, put `sudo -u www-data` in front of these commands.
 | Command | What it does |
 |---|---|
 | `php artisan vendors:disable-inactive` | Disables vendors with no recent milk |
+| `php artisan vendors:enable-all` | Enables every disabled vendor. Add `--force` to skip the question |
 | `php artisan logs:prune` | Deletes old logs |
 | `php artisan permissions:reset --force` | Puts all role permissions back to the defaults |
 | `php artisan docs:generate` | Updates the generated files in `docs/` |
@@ -999,7 +1000,7 @@ Built in:
 
 Check before going live:
 
-- [ ] `APP_ENV=production`, `APP_DEBUG=false`, `OTP_FIXED_CODE` empty
+- [ ] `APP_ENV=production`, `APP_DEBUG=false`, `OTP_FIXED_CODE` set only if Vendors/Supervisors should use a fixed code (empty = emailed codes)
 - [ ] The web root is the `public` folder, and HTTPS is on
 - [ ] The database user can reach only this database, and MySQL is not open to the internet
 - [ ] **The code repository is private.** The seeders, `vendors.csv`, `dholpur-vendor/`, `subadmin.xlsx` and `supervisor.xlsx` contain names, emails and phone numbers of real people

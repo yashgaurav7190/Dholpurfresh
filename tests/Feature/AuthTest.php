@@ -85,20 +85,32 @@ it('enforces the one-minute resend cooldown', function () {
     $this->postJson('/api/auth/signin', ['email' => $user->email, 'role' => 'Admin'])->assertStatus(429);
 });
 
-it('signs vendors and supervisors in through their own endpoint with a real OTP', function () {
+it('signs vendors and supervisors in with the fixed code and never emails them', function () {
     Notification::fake();
+    config(['dholpur.otp.fixed_code' => '000000']);
     $owner = User::factory()->subAdmin()->create();
     $supervisor = User::factory()->supervisor($owner)->create();
 
     $this->postJson('/api/auth/vendor-supervisor-signin', ['email' => $supervisor->email])
         ->assertOk()->assertJson(['role' => 'Supervisor']);
-    $this->postJson('/api/auth/vendor-supervisor-verify-account', ['email' => $supervisor->email, 'otp' => '000000'])
+    $this->postJson('/api/auth/vendor-supervisor-verify-account', ['email' => $supervisor->email, 'otp' => '111111'])
         ->assertStatus(401);
-    $this->postJson('/api/auth/vendor-supervisor-verify-account', ['email' => $supervisor->email, 'otp' => captureOtp($supervisor)])
+    $this->postJson('/api/auth/vendor-supervisor-verify-account', ['email' => $supervisor->email, 'otp' => '000000'])
         ->assertOk()->assertJson(['role' => 'Supervisor']);
+    Notification::assertNothingSent();
 
     $admin = User::factory()->admin()->create();
     $this->postJson('/api/auth/vendor-supervisor-signin', ['email' => $admin->email])->assertStatus(403);
+});
+
+it('emails vendors a random code when no fixed code is set', function () {
+    Notification::fake();
+    config(['dholpur.otp.fixed_code' => '']);
+    $vendor = User::factory()->vendor(User::factory()->subAdmin()->create())->create();
+
+    $this->postJson('/api/auth/vendor-supervisor-signin', ['email' => $vendor->email])->assertOk();
+    $this->postJson('/api/auth/vendor-supervisor-verify-account', ['email' => $vendor->email, 'otp' => captureOtp($vendor)])
+        ->assertOk()->assertJson(['role' => 'Vendor']);
 });
 
 it('blocks disabled accounts from signing in and from using existing tokens', function () {
@@ -171,8 +183,10 @@ it('refuses supervisors and vendors on the website but keeps the mobile sign in'
     Notification::assertNothingSent();
 
     $this->travel(2)->minutes();
+    config(['dholpur.otp.fixed_code' => '000000']);
     $this->postJson('/api/auth/vendor-supervisor-signin', ['email' => $user->email])->assertOk();
-    $this->postJson('/api/auth/vendor-supervisor-verify-account', ['email' => $user->email, 'otp' => captureOtp($user)])->assertOk()->assertJson(['role' => $role]);
+    $this->postJson('/api/auth/vendor-supervisor-verify-account', ['email' => $user->email, 'otp' => '000000'])->assertOk()->assertJson(['role' => $role]);
+    Notification::assertNothingSent();
 })->with(['Supervisor', 'Vendor']);
 
 it('issues tokens that expire after the configured lifetime', function () {

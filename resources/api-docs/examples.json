@@ -3823,6 +3823,10 @@
             }
         ]
     },
+    "POST super-admin/vendors/enable-all": {
+        "message": "2 vendor(s) enabled.",
+        "enabledCount": 2
+    },
     "PUT admin/edit-route/{route}": {
         "message": "Route updated successfully.",
         "route": {

@@ -37,6 +37,7 @@ final class Permissions
         'permissions.manage' => 'Change which permissions each role holds',
         'login-settings.manage' => 'Enable/disable sign-in methods (password, OTP, passkeys, 2FA) and pick the default',
         'logs.view' => 'Read the system logs',
+        'vendors.enable-all' => 'Enable every disabled vendor at once',
 
         // SubAdmin area
         'dashboard.sub-admin' => 'View the SubAdmin dashboard',

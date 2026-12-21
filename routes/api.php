@@ -154,6 +154,7 @@ Route::middleware(['auth:sanctum', 'active', 'log.access', 'throttle:api'])->gro
             Route::get('roles', [SuperAdmin\RolePermissionController::class, 'index']);
             Route::put('roles/{role}', [SuperAdmin\RolePermissionController::class, 'update']);
         });
+        Route::post('vendors/enable-all', [SuperAdmin\VendorController::class, 'enableAll'])->middleware('permission:vendors.enable-all');
         Route::middleware('permission:logs.view')->group(function () {
             Route::get('logs', [SuperAdmin\SystemLogController::class, 'index']);
             Route::get('logs/entries', [SuperAdmin\SystemLogController::class, 'entries']);

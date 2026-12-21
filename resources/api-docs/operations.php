@@ -41,7 +41,7 @@ return [
     'POST auth/passkey/signin' => ['Sign-in: website', 'Passkey, step 2: sign in', 'Skips the two-factor step.', ['errors' => [401 => 'Passkey not registered for this panel.']]],
     'POST auth/forgot-password' => ['Sign-in: website', 'Forgot password: email a code', 'The answer is the same whether or not the account exists.'],
     'POST auth/reset-password' => ['Sign-in: website', 'Set a new password with the emailed code', 'Signs the user out on every device.'],
-    'POST auth/vendor-supervisor-signin' => ['Sign-in: mobile app', 'Step 1: email a code to a Vendor or Supervisor', null, ['errors' => [403 => 'Not a Vendor or Supervisor, or the account is disabled.', 404 => 'No such user.']]],
+    'POST auth/vendor-supervisor-signin' => ['Sign-in: mobile app', 'Step 1: start sign-in for a Vendor or Supervisor', 'No email is sent: Vendors and Supervisors use the fixed code from `OTP_FIXED_CODE`.', ['errors' => [403 => 'Not a Vendor or Supervisor, or the account is disabled.', 404 => 'No such user.']]],
     'POST auth/vendor-supervisor-verify-account' => ['Sign-in: mobile app', 'Step 2: check the code and sign in', null, ['errors' => [401 => 'Wrong or expired code.']]],
 
     'POST auth' => ['My account', 'Check the token and get the signed-in user', 'Returns the user and their permissions.', ['errors' => [423 => 'Sub Admins only: maintenance mode is on.']]],
@@ -112,6 +112,7 @@ return [
     'PUT super-admin/roles/{role}' => ['Super Admin', 'Change the permissions of a role', 'Send the full list. The Super Admin always keeps the locked permissions.'],
     'GET super-admin/login-settings' => ['Super Admin', 'Sign-in settings'],
     'PUT super-admin/login-settings' => ['Super Admin', 'Change the sign-in settings', 'Password or email code must stay on, and the default method must be on.'],
+    'POST super-admin/vendors/enable-all' => ['Super Admin', 'Enable every disabled vendor', 'For all Sub Admins. Deleted vendors are left alone. Each vendor then has 7 days (`VENDOR_INACTIVE_DAYS`) to send milk before it is disabled automatically.'],
     'GET super-admin/logs' => ['Super Admin', 'Days that have system logs, and the files of one day'],
     'GET super-admin/logs/entries' => ['Super Admin', 'Read and search log entries'],
 

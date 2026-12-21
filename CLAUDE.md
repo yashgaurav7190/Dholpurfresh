@@ -32,7 +32,7 @@ There is **no jQuery**: the theme's jQuery plugins (metisMenu, RWD-Table, DataTa
 
 ```
 app/
-  Console/Commands/         vendors:disable-inactive, permissions:reset, mongo:import
+  Console/Commands/         vendors:disable-inactive, vendors:enable-all, permissions:reset, mongo:import
   Enums/Role.php            SuperAdmin | Admin | SubAdmin | Supervisor | Vendor
   Exceptions/ApiException   business-rule errors -> JSON {message, error, ...extra}
   Http/
@@ -103,7 +103,7 @@ in `.env` these accounts (`@dholpurfresh.test`) accept OTP `123456` and are neve
 | Supervisor | supervisor@dholpurfresh.test | API / mobile only (`/api/auth/vendor-supervisor-*`) |
 | Vendor | vendor@dholpurfresh.test | API only (`/api/auth/vendor-supervisor-*`) |
 
-`OTP_FIXED_CODE` is ignored unless `APP_ENV=local`. Never set it in production.
+For the demo accounts `OTP_FIXED_CODE` works only when `APP_ENV=local`; for Supervisors and Vendors it works in **every** environment (they are never emailed while it is set).
 
 **Email**: `MAIL_*` in `.env`; code emails go out right after the response (`OTP_MAIL_CONNECTION=deferred`). Templates: `resources/views/emails/`
 (`layout` = shared frame, `otp` + `otp-text`).
@@ -128,7 +128,7 @@ screen sends `role: "Admin"`, which also matches Super Admins.
 | Email OTP | `POST /api/auth/signin {email, role}` → `POST /api/auth/verify-account {email, role, otp}` | `OtpService`: 6 digits, hashed, 10 min, 60 s resend, 5 sends then 15 min lock, 5 wrong guesses burn it |
 | Passkey (WebAuthn) | `POST /api/auth/passkey/options` → `POST /api/auth/passkey/signin {challengeId, credential, role}` | `PasskeyService` on spatie/laravel-passkeys; skips 2FA |
 | Forgot password | `POST /api/auth/forgot-password {email, role}` → `POST /api/auth/reset-password {email, role, otp, password, password_confirmation}` | emailed code; reset revokes all tokens |
-| Mobile (vendor/supervisor) | `POST /api/auth/vendor-supervisor-signin` → `…-verify-account` | **always OTP**, never 2FA, not affected by the settings |
+| Mobile (vendor/supervisor) | `POST /api/auth/vendor-supervisor-signin` → `…-verify-account` | **always OTP**, never 2FA, not affected by the settings; fixed code `OTP_FIXED_CODE` (all environments), **no email sent** (empty = random emailed code) |
 
 - **Two-factor (TOTP, `TwoFactorService`)**: if the account has 2FA and it is enabled globally, a password
   or OTP sign-in returns `{twoFactorRequired: true, challengeToken}` (no token); then
@@ -202,7 +202,7 @@ mobile client keep working. Conventions:
 | `IssuedAssetService` | Admin issues assets to a Sub Admin; can't go below already-used quantities |
 | `FixedInventoryService` | master list upload, issue quantities, record usage |
 | `MilkVanTimetableService` | upload/merge by RT NO, edit/delete rows |
-| `VendorActivityService` | disable vendors without milk for `VENDOR_INACTIVE_DAYS` (dashboard, button, daily schedule) |
+| `VendorActivityService` | disable vendors without milk for `VENDOR_INACTIVE_DAYS` (dashboard, button, daily schedule); a vendor enabled again gets that many days first (`users.enabled_at`). Enable all: `php artisan vendors:enable-all [--force]` or `POST /api/super-admin/vendors/enable-all` (`vendors.enable-all`, Super Admin; button on All Vendors) |
 | `HistoryLogger` / `LogApiAccess` | audit trail, incl. an ACCESS entry for every authenticated request |
 | `SpreadsheetReader` | reads first sheet; uses Excel's cached formula values (does not recalculate) |
 
@@ -427,7 +427,7 @@ entries* + the page's `toolbar` filters (left) and a Skote `search-box` (right).
 - Bulk import of Admins / Sub Admins / Vendors / Supervisors from CSV or Excel (`UserImportTest`).
 - Admin / Super Admin can onboard vendors & supervisors (form + import) for a chosen Sub Admin (`AdminTeamOnboardingTest`).
 - Admin / Super Admin full rights, enable/disable + soft delete + restore everywhere (`RecordStateTest`).
-- 115 Pest feature tests passing (incl. password/OTP/passkey/2FA/reset/settings in `LoginSecurityTest`) (auth, authorisation matrix, admin, team, reports, assets, inventory,
+- 118 Pest feature tests passing (incl. password/OTP/passkey/2FA/reset/settings in `LoginSecurityTest`) (auth, authorisation matrix, admin, team, reports, assets, inventory,
   timetable, supervisor/vendor scoping, Mongo import, token expiry). The full browser flow (passkey via
   Chrome's virtual authenticator, 2FA, reset) was also run end-to-end.
 
@@ -435,7 +435,7 @@ entries* + the page's `toolbar` filters (left) and a Skote `search-box` (right).
 - Password sign-in (default), passkeys and authenticator-app 2FA added for the web panels, with a
   Super Admin page to enable/disable each method and choose the default. Passwords now need
   at least 8 characters with letters and numbers (was 6). Supervisors can set a password too.
-- Real emailed OTP for Vendor/Supervisor (Node accepted a fixed `000000`); OTPs hashed, expiry enforced, rate limited.
+- Vendor/Supervisor sign in with the fixed code `OTP_FIXED_CODE` (like Node's `000000`) and are never emailed; the code is still hashed, expires and is rate limited. Empty `OTP_FIXED_CODE` = random emailed code.
 - Tokens expire (30 days) and are revoked on logout.
 - Milk, sales, asset, inventory and timetable records are soft deleted (Node removed them) and can be disabled.
 - Sub Admins can edit/delete only their own milk/sales reports; Supervisor queries limited to the vendors under them.

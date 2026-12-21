@@ -16,8 +16,10 @@ return [
         // Wrong codes allowed before the current OTP is invalidated.
         'max_failed_attempts' => (int) env('OTP_MAX_FAILED_ATTEMPTS', 5),
         // Demo accounts (DemoUsersSeeder) are never emailed. They sign in with
-        // the fixed code, which works only for them and only when APP_ENV=local.
+        // the fixed code only when APP_ENV=local.
         'demo_domain' => 'dholpurfresh.test',
+        // Supervisors and vendors (mobile app) sign in with this code in every
+        // environment and are never emailed. Empty = random emailed codes instead.
         'fixed_code' => env('OTP_FIXED_CODE'),
         // Queue connection for the code emails: "deferred" sends right after the
         // response; "database" needs `php artisan queue:work`.

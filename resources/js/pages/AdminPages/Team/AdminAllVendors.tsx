@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import PageBreadcrumb from "../../../components/common/PageBreadCrumb";
 import PageMeta from "../../../components/common/PageMeta";
 import Toast from "@/skote/Toast";
+import { Modal } from "../../../components/ui/modal";
 import DataTable from "@/skote/DataTable";
 import { contactColumn, nameColumn, routeBadge, uniqueIdColumn } from "@/skote/personColumns";
 import { recordStatusColumn, useRecordActions } from "@/skote/recordActions";
@@ -31,6 +32,9 @@ export default function AdminAllVendors() {
   const [coverage, setCoverage] = useState("");
   const account = useAccount();
   const { version } = records;
+  const [enableAllOpen, setEnableAllOpen] = useState(false);
+  const [enablingAll, setEnablingAll] = useState(false);
+  const [enableAllError, setEnableAllError] = useState("");
 
   useEffect(() => {
     if (version > 0) load();
@@ -46,6 +50,24 @@ export default function AdminAllVendors() {
   const active = rows ?? [];
   const uncovered = active.filter((v) => !v.supervisors?.length).length;
   const unlinked = active.filter((v) => !v.subAdmin).length;
+
+  const disabledCount = records.showDeleted ? 0 : active.filter((v) => v.disabled).length;
+  const canEnableAll = !!account?.permissions.includes("vendors.enable-all") && !records.showDeleted;
+
+  const enableAll = async () => {
+    setEnablingAll(true);
+    setEnableAllError("");
+    try {
+      const res = await api.post("/api/super-admin/vendors/enable-all");
+      setEnableAllOpen(false);
+      setSaved(res.data.message);
+      await load();
+    } catch (err) {
+      setEnableAllError(apiErrorMessage(err, "Could not enable the vendors."));
+    } finally {
+      setEnablingAll(false);
+    }
+  };
 
   const startEdit = (row: VendorRow) => {
     setSaveError("");
@@ -98,11 +120,26 @@ export default function AdminAllVendors() {
                     Each vendor is under one supervisor, who belongs to a Sub Admin.
                   </p>
                 </div>
-                {canOnboard && (
-                  <Link to="/admin/onboard-vendor" className="btn btn-primary btn-sm">
-                    <i className="bx bx-plus me-1" /> Onboard vendor
-                  </Link>
-                )}
+                <div className="d-flex flex-wrap gap-2">
+                  {canEnableAll && (
+                    <button
+                      type="button"
+                      className="btn btn-success btn-sm"
+                      disabled={disabledCount === 0}
+                      onClick={() => {
+                        setEnableAllError("");
+                        setEnableAllOpen(true);
+                      }}
+                    >
+                      <i className="bx bx-check-double me-1" /> Enable all vendors{disabledCount > 0 && ` (${disabledCount})`}
+                    </button>
+                  )}
+                  {canOnboard && (
+                    <Link to="/admin/onboard-vendor" className="btn btn-primary btn-sm">
+                      <i className="bx bx-plus me-1" /> Onboard vendor
+                    </Link>
+                  )}
+                </div>
               </div>
               <DataTable<VendorRow>
                 id="admin-all-vendors"
@@ -154,6 +191,27 @@ export default function AdminAllVendors() {
         </>
       )}
       {records.element}
+      <Modal
+        open={enableAllOpen}
+        onClose={() => !enablingAll && setEnableAllOpen(false)}
+        title="Enable all vendors?"
+        footer={
+          <>
+            <button type="button" className="btn btn-light" onClick={() => setEnableAllOpen(false)} disabled={enablingAll}>
+              Cancel
+            </button>
+            <button type="button" className="btn btn-success" onClick={enableAll} disabled={enablingAll}>
+              {enablingAll && <span className="spinner-border spinner-border-sm me-1" />}
+              Enable all
+            </button>
+          </>
+        }
+      >
+        <p className="mb-0">
+          {disabledCount} disabled vendor(s) of every Sub Admin will be enabled, whatever filter is chosen in the list. Deleted vendors are not changed.
+        </p>
+        {enableAllError && <div className="alert alert-danger mt-3 mb-0">{enableAllError}</div>}
+      </Modal>
       <EditVendorModal
         open={!!editing}
         onClose={() => setEditing(null)}
